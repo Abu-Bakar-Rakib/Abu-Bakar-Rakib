@@ -11,8 +11,8 @@
   <img src="https://komarev.com/ghpvc/?username=abu-bakar-rakib&label=Profile%20Views&color=58A6FF&style=for-the-badge" alt="Profile Views" />
 </p>
 
-- 🌱 I’m currently learning **RAG.**
--  💬 Ask me about **ML/DL, Python, LLM, MySQL.**
+- 🌱 I’m currently taking preparation for **AI Engineer** Role.
+-  💬 Ask me about **ML/DL, Python, LLM, Harness, Agents, MySQL.**
 - 📫 How to reach me **rakibcdp@gmail.com**
 
 - ⚡ Interesting Fact: **Adaptability, Inquisitive Mind, Knowledge Seeker.**
