@@ -1872,362 +1872,195 @@
         }
     
         /* ── TYPEWRITER ROLE ── */
-        .typewriter-wrap {
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            min-height: 1.8rem;
-            margin-top: -0.3rem;
-        }
+        .typewriter-wrap { display: flex; align-items: center; gap: 2px; min-height: 1.8rem; margin-top: -0.3rem; }
         .typewriter-role {
-            font-size: 1.15rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            background: linear-gradient(90deg, #7ee8ff, #a78bfa, #7ee8ff);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 1.15rem; font-weight: 500; letter-spacing: 0.04em;
+            background: linear-gradient(90deg, #7ee8ff, #a78bfa, #7ee8ff); background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
             animation: roleShimmer 3s linear infinite;
         }
-        .typewriter-cursor {
-            font-size: 1.2rem;
-            color: #7ee8ff;
-            -webkit-text-fill-color: #7ee8ff;
-            animation: cursorBlink 0.75s step-end infinite;
-        }
+        .typewriter-cursor { font-size: 1.2rem; color: #7ee8ff; -webkit-text-fill-color: #7ee8ff; animation: cursorBlink 0.75s step-end infinite; }
         @keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
-        @keyframes roleShimmer { 0%{background-position:0% center} 100%{background-position:200% center} }        
+        @keyframes roleShimmer { 0%{background-position:0% center} 100%{background-position:200% center} }
+
         /* ── FOOTER UP ARROW ── */
-        footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1.2rem 2rem;
-        }
+        footer { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2rem; }
         .up-arrow-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 2px solid rgba(126,232,255,0.4);
-            background: rgba(126,232,255,0.07);
-            color: #7ee8ff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-            flex-shrink: 0;
+            width: 42px; height: 42px; border-radius: 50%; border: 2px solid rgba(126,232,255,0.4);
+            background: rgba(126,232,255,0.07); color: #7ee8ff; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s; flex-shrink: 0;
         }
-        .up-arrow-btn:hover {
-            background: rgba(126,232,255,0.18);
-            border-color: rgba(126,232,255,0.8);
-            box-shadow: 0 0 18px rgba(126,232,255,0.3);
-            transform: translateY(-2px);
-        }
-        .up-arrow-btn svg { width: 20px; height: 20px; }        
+        .up-arrow-btn:hover { background: rgba(126,232,255,0.18); border-color: rgba(126,232,255,0.8); box-shadow: 0 0 18px rgba(126,232,255,0.3); transform: translateY(-2px); }
+        .up-arrow-btn svg { width: 20px; height: 20px; }
+
         /* ── MOBILE NAVIGATION & RESPONSIVE POLISH ── */
-        html, body {
-            overflow-x: clip;
-        }
+        html, body { overflow-x: clip; }
         .mob-menu-btn {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: var(--ink);
-            font-size: 1.15rem;
-            cursor: pointer;
-            transition: border-color 0.2s, background 0.2s;
+            display: none; align-items: center; justify-content: center; width: 36px; height: 36px;
+            border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2);
+            color: var(--ink); font-size: 1.15rem; cursor: pointer; transition: border-color 0.2s, background 0.2s;
         }
-        .mob-menu-btn:hover {
-            border-color: var(--border-glow);
-            background: rgba(56, 189, 248, 0.12);
-        }
+        .mob-menu-btn:hover { border-color: var(--border-glow); background: rgba(56, 189, 248, 0.12); }
         .mob-nav-drawer {
-            position: fixed;
-            inset: 0;
-            z-index: 1200;
-            background: rgba(2, 6, 16, 0.72);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            display: none;
-            justify-content: flex-end;
+            position: fixed; inset: 0; z-index: 1200; background: rgba(2, 6, 16, 0.72);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; justify-content: flex-end;
         }
-        .mob-nav-drawer.open {
-            display: flex;
-        }
+        .mob-nav-drawer.open { display: flex; }
         .mob-nav-panel {
-            width: min(300px, 84vw);
-            height: 100%;
-            background: var(--surface-solid, #0a0f1e);
-            border-left: 1px solid var(--border);
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.1rem;
-            overflow-y: auto;
-            box-shadow: -12px 0 36px rgba(0, 0, 0, 0.5);
+            width: min(300px, 84vw); height: 100%; background: var(--surface-solid, #0a0f1e);
+            border-left: 1px solid var(--border); padding: 1.25rem; display: flex; flex-direction: column;
+            gap: 1.1rem; overflow-y: auto; box-shadow: -12px 0 36px rgba(0, 0, 0, 0.5);
         }
-        .mob-nav-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .mob-nav-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--ink);
-        }
-        .mob-nav-close {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: var(--ink);
-            font-size: 1rem;
-            cursor: pointer;
-        }
-        .mob-nav-links {
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-        .mob-nav-links a {
-            padding: 0.7rem 0.85rem;
-            border-radius: 10px;
-            color: var(--ink-2);
-            font-weight: 500;
-            font-size: 0.95rem;
-            border: 1px solid transparent;
-            transition: background 0.18s, color 0.18s, border-color 0.18s;
-        }
-        .mob-nav-links a:hover,
-        .mob-nav-links a:active {
-            background: rgba(56, 189, 248, 0.1);
-            border-color: var(--border);
-            color: var(--ink);
-        }
-        .mob-nav-actions {
-            margin-top: auto;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
-        .mob-nav-actions .pill-btn {
-            width: 100%;
-            justify-content: center;
-            padding: 0.65rem 1rem;
-        }
+        .mob-nav-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+        .mob-nav-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink); }
+        .mob-nav-close { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font-size: 1rem; cursor: pointer; }
+        .mob-nav-links { display: flex; flex-direction: column; gap: 0.35rem; }
+        .mob-nav-links a { padding: 0.7rem 0.85rem; border-radius: 10px; color: var(--ink-2); font-weight: 500; font-size: 0.95rem; border: 1px solid transparent; transition: background 0.18s, color 0.18s, border-color 0.18s; }
+        .mob-nav-links a:hover, .mob-nav-links a:active { background: rgba(56, 189, 248, 0.1); border-color: var(--border); color: var(--ink); }
+        .mob-nav-actions { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.6rem; }
+        .mob-nav-actions .pill-btn { width: 100%; justify-content: center; padding: 0.65rem 1rem; }
 
-        @media (max-width: 740px) {
-            .mob-menu-btn {
-                display: inline-flex;
-            }
-            header.hud-nav {
-                width: calc(100% - 1rem);
-                top: 8px;
-                padding: 0.45rem 0.75rem;
-                border-radius: 14px;
-            }
-            .brand span {
-                font-size: 0.92rem;
-            }
-            .container {
-                padding: 0 1rem;
-            }
-            .hero-info {
-                padding: 0.5rem 0;
-                gap: 1.1rem;
-            }
-            .status-badge {
-                font-size: 0.72rem;
-                padding: 0.3rem 0.65rem;
-            }
-            .hero-h1 {
-                font-size: clamp(2rem, 8.5vw, 2.7rem);
-            }
-            .typewriter-role {
-                font-size: 1rem;
-            }
-            .stage-3d-wrap {
-                min-height: 340px;
-            }
-            .stage-viewport {
-                min-height: 280px;
-            }
-            .cube-stage {
-                height: 350px;
-                overflow: hidden;
-            }
-            .cli-body {
-                padding: 0.9rem 1rem;
-                font-size: 0.78rem;
-                min-height: 170px;
-            }
-            .cli-footer {
-                padding: 0.75rem 1rem 1rem;
-            }
-            footer {
-                padding: 1.1rem 1rem;
-                gap: 0.75rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .stat-trio {
-                gap: 0.45rem;
-            }
-            .stat-box {
-                padding: 0.55rem 0.5rem;
-            }
-            .stat-box strong {
-                font-size: 1.25rem;
-            }
-            .stat-box span {
-                font-size: 0.62rem;
-            }
-            .hero-actions .btn-3d,
-            .hero-actions .pill-btn {
-                padding: 0.65rem 0.95rem;
-                font-size: 0.82rem;
-            }
-            .cube-stage {
-                height: 310px;
-            }
-        }
-    
-        /* ── CYBER-AI ROBOT SCREEN PET ── */
+        /* ── CYBER-AI ROBOT SCREEN PET (v2) ── */
         .screen-pet {
-            position: fixed;
-            left: 1.4rem;
-            bottom: 1.4rem;
-            z-index: 950;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            pointer-events: none;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            position: fixed; left: 1.4rem; bottom: 1.4rem; z-index: 950;
+            display: flex; flex-direction: column; align-items: flex-start;
+            pointer-events: none; transition: left 0.85s ease, top 0.4s ease;
         }
         .pet-body {
-            position: relative;
-            width: 68px;
-            height: 76px;
-            cursor: grab;
-            touch-action: none;
-            user-select: none;
-            pointer-events: auto;
+            position: relative; width: 68px; height: 76px; cursor: grab;
+            touch-action: none; user-select: none; pointer-events: auto;
             animation: petFloat 3.2s ease-in-out infinite;
-            filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.22));
-            transition: transform 0.2s ease;
+            filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.22)); transition: transform 0.2s ease;
         }
-        .pet-body:active {
-            cursor: grabbing;
-        }
-        .pet-body:hover {
-            transform: scale(1.08);
-        }
-        .pet-body.jump {
-            animation: petJump 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .pet-svg {
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-        }
-        .pet-orb {
-            animation: petPulse 1.8s ease-in-out infinite;
-        }
-        .pet-thruster {
-            animation: petThrust 0.6s ease-in-out infinite alternate;
-            transform-origin: center;
-        }
-        .pet-arm-r {
-            transform-origin: 57px 56px;
-        }
-        .screen-pet:hover .pet-arm-r {
-            animation: petWave 0.6s ease-in-out infinite alternate;
+        .pet-body:hover { transform: scale(1.08); }
+        .pet-body:active { cursor: grabbing; }
+        .pet-body.jump { animation: petJump 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+        .pet-body.flip { animation: petFlip 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+        .pet-svg { width: 100%; height: 100%; overflow: visible; transition: transform 0.35s ease; }
+        .pet-body.roam-left .pet-svg { transform: rotate(-6deg); }
+        .pet-body.roam-right .pet-svg { transform: rotate(6deg); }
+        .pet-orb { animation: petPulse 1.8s ease-in-out infinite; }
+        .pet-thruster { animation: petThrust 0.6s ease-in-out infinite alternate; transform-origin: center; }
+        .pet-arm-r { transform-origin: 57px 56px; }
+        .screen-pet:hover .pet-arm-r { animation: petWave 0.6s ease-in-out infinite alternate; }
+        .pet-think-d1 { animation: petThinkDot 0.9s infinite 0s; }
+        .pet-think-d2 { animation: petThinkDot 0.9s infinite 0.18s; }
+        .pet-think-d3 { animation: petThinkDot 0.9s infinite 0.36s; }
+        .pet-energy-wrap { width: 44px; height: 4px; margin: 2px auto 0; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; border: 1px solid rgba(126, 232, 255, 0.22); }
+        .pet-energy-fill { width: 20%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent, #38bdf8), var(--accent-2, #a855f7)); transition: width 0.35s ease; }
+        .pet-sparks { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+        .pet-spark {
+            position: absolute; left: 50%; top: 62%; width: 6px; height: 6px; border-radius: 50%;
+            background: var(--accent, #38bdf8); box-shadow: 0 0 8px var(--accent, #38bdf8);
+            animation: petSparkOut 0.65s ease-out forwards;
         }
         .pet-bubble {
-            position: relative;
-            margin-bottom: 0.45rem;
-            padding: 0.45rem 0.78rem;
-            max-width: 215px;
-            border-radius: 12px 12px 12px 4px;
-            background: rgba(10, 15, 30, 0.92);
-            border: 1px solid var(--border-glow, rgba(56, 189, 248, 0.45));
-            color: var(--ink, #f8fafc);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            line-height: 1.35;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            opacity: 0;
-            transform: translateY(6px) scale(0.95);
-            transition: opacity 0.25s ease, transform 0.25s ease;
-            pointer-events: none;
+            position: relative; margin-bottom: 0.45rem; padding: 0.45rem 0.78rem; max-width: 220px;
+            border-radius: 12px 12px 12px 4px; background: rgba(10, 15, 30, 0.92);
+            border: 1px solid var(--border-glow, rgba(56, 189, 248, 0.45)); color: var(--ink, #f8fafc);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; line-height: 1.35;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            opacity: 0; transform: translateY(6px) scale(0.95); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none;
         }
-        .pet-bubble.show {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+        .pet-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+        .pet-menu {
+            display: none; gap: 0.32rem; margin-bottom: 0.45rem; padding: 0.32rem; border-radius: 12px;
+            background: rgba(10, 15, 30, 0.94); border: 1px solid var(--border-glow, rgba(56, 189, 248, 0.45));
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48); backdrop-filter: blur(12px); pointer-events: auto;
         }
-        html[data-palette="arctic"] .pet-bubble {
-            background: rgba(255, 255, 255, 0.96);
-            color: #0f172a;
-            border-color: rgba(2, 132, 199, 0.35);
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+        .pet-menu.open { display: flex; }
+        .pet-menu-btn {
+            padding: 0.3rem 0.55rem; border-radius: 8px; border: 1px solid rgba(126, 232, 255, 0.2);
+            background: rgba(56, 189, 248, 0.08); color: var(--ink, #f8fafc); font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem; cursor: pointer; white-space: nowrap; transition: background 0.18s, border-color 0.18s;
         }
-        html[data-palette="arctic"]
-        @keyframes petFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-7px); }
-        }
-        @keyframes petJump {
-            0% { transform: translateY(0) scale(1); }
-            40% { transform: translateY(-20px) scale(1.08); }
-            100% { transform: translateY(0) scale(1); }
-        }
-        @keyframes petWave {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(-28deg); }
-        }
-        @keyframes petThrust {
-            0% { opacity: 0.25; transform: scaleX(0.85); }
-            100% { opacity: 0.6; transform: scaleX(1.1); }
-        }
-        @keyframes petPulse {
-            0%, 100% { opacity: 0.65; }
-            50% { opacity: 1; }
-        }
+        .pet-menu-btn:hover { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.55); }
+        html[data-palette="arctic"] .pet-bubble { background: rgba(255, 255, 255, 0.96); color: #0f172a; border-color: rgba(2, 132, 199, 0.35); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14); }
+        html[data-palette="arctic"] .pet-menu { background: rgba(255, 255, 255, 0.96); border-color: rgba(2, 132, 199, 0.35); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14); }
+        html[data-palette="arctic"] .pet-menu-btn { color: #0f172a; background: rgba(2, 132, 199, 0.08); border-color: rgba(2, 132, 199, 0.25); }
+        @keyframes petFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+        @keyframes petJump { 0%{transform:translateY(0) scale(1)} 40%{transform:translateY(-20px) scale(1.08)} 100%{transform:translateY(0) scale(1)} }
+        @keyframes petFlip { 0%{transform:rotate(0deg) scale(1)} 50%{transform:rotate(180deg) translateY(-14px) scale(1.12)} 100%{transform:rotate(360deg) scale(1)} }
+        @keyframes petWave { 0%{transform:rotate(0deg)} 100%{transform:rotate(-28deg)} }
+        @keyframes petThrust { 0%{opacity:0.25;transform:scaleX(0.85)} 100%{opacity:0.6;transform:scaleX(1.1)} }
+        @keyframes petPulse { 0%,100%{opacity:0.65} 50%{opacity:1} }
+        @keyframes petThinkDot { 0%,100%{opacity:0.25;transform:translateY(0)} 50%{opacity:1;transform:translateY(-2px)} }
+        @keyframes petSparkOut { 0%{opacity:1;transform:translate(-50%,-50%) scale(1)} 100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(0.2)} }
+
         @media (max-width: 740px) {
-            .screen-pet {
-                left: 0.75rem;
-                bottom: 0.85rem;
-            }
-            .pet-body {
-                width: 54px;
-                height: 60px;
-            }
-            .pet-bubble {
-                max-width: 175px;
-                font-size: 0.68rem;
-            }
+            .mob-menu-btn { display: inline-flex; }
+            header.hud-nav { width: calc(100% - 1rem); top: 8px; padding: 0.45rem 0.75rem; border-radius: 14px; }
+            .brand span { font-size: 0.92rem; }
+            .container { padding: 0 1rem; }
+            .hero-info { padding: 0.5rem 0; gap: 1.1rem; }
+            .status-badge { font-size: 0.72rem; padding: 0.3rem 0.65rem; }
+            .hero-h1 { font-size: clamp(2rem, 8.5vw, 2.7rem); }
+            .typewriter-role { font-size: 1rem; }
+            .stage-3d-wrap { min-height: 340px; }
+            .stage-viewport { min-height: 280px; }
+            .cube-stage { height: 350px; overflow: hidden; }
+            .cli-body { padding: 0.9rem 1rem; font-size: 0.78rem; min-height: 170px; }
+            .cli-footer { padding: 0.75rem 1rem 1rem; }
+            footer { padding: 1.1rem 1rem; gap: 0.75rem; }
+            .screen-pet { left: 0.75rem; bottom: 0.85rem; }
+            .pet-body { width: 54px; height: 60px; }
+            .pet-bubble { max-width: 175px; font-size: 0.68rem; }
+        }
+        @media (max-width: 480px) {
+            .stat-trio { gap: 0.45rem; }
+            .stat-box { padding: 0.55rem 0.5rem; }
+            .stat-box strong { font-size: 1.25rem; }
+            .stat-box span { font-size: 0.62rem; }
+            .hero-actions .btn-3d, .hero-actions .pill-btn { padding: 0.65rem 0.95rem; font-size: 0.82rem; }
+            .cube-stage { height: 310px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .pet-body, .pet-orb, .pet-thruster {
-                animation: none !important;
-            }
+            .pet-body, .pet-orb, .pet-thruster { animation: none !important; }
+        }
+    
+        /* ── COMMAND PALETTE (Ctrl+K) ── */
+        .cmd-overlay {
+            position: fixed; inset: 0; z-index: 1600;
+            background: rgba(2, 6, 16, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            display: none; align-items: flex-start; justify-content: center; padding: 11vh 1rem 1rem;
+        }
+        .cmd-overlay.open { display: flex; }
+        .cmd-modal {
+            width: min(580px, 100%); border-radius: 18px;
+            background: var(--surface-solid, #0a0f1e); border: 1px solid var(--border-glow, rgba(56, 189, 248, 0.45));
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); overflow: hidden;
+        }
+        .cmd-input-wrap {
+            display: flex; align-items: center; gap: 0.65rem;
+            padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--border);
+        }
+        .cmd-icon { font-family: 'JetBrains Mono', monospace; color: var(--accent, #38bdf8); font-weight: 700; font-size: 0.95rem; }
+        #cmdInput {
+            flex: 1; background: transparent; border: none; outline: none;
+            color: var(--ink, #f8fafc); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.96rem;
+        }
+        #cmdInput::placeholder { color: var(--ink-muted, #64748b); }
+        .cmd-esc {
+            padding: 0.2rem 0.5rem; border-radius: 6px; border: 1px solid var(--border);
+            background: var(--surface-2); color: var(--ink-muted); font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem; cursor: pointer;
+        }
+        .cmd-results { max-height: 340px; overflow-y: auto; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+        .cmd-item {
+            width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+            padding: 0.62rem 0.85rem; border-radius: 10px; border: 1px solid transparent;
+            background: transparent; color: var(--ink, #f8fafc); cursor: pointer;
+            transition: background 0.14s, border-color 0.14s;
+        }
+        .cmd-item:hover, .cmd-item.active {
+            background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35);
+        }
+        .cmd-item-title { font-size: 0.88rem; font-weight: 600; }
+        .cmd-item-sub { font-size: 0.74rem; color: var(--ink-muted); margin-top: 0.12rem; }
+        .cmd-item-tag {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; padding: 0.16rem 0.45rem;
+            border-radius: 999px; border: 1px solid var(--border); color: var(--accent); flex-shrink: 0;
         }
     </style>
 </head>
@@ -2276,6 +2109,7 @@
                 <a href="#contact" onclick="closeMobNav()">Contact</a>
             </nav>
             <div class="mob-nav-actions">
+                <button class="pill-btn" onclick="closeMobNav(); openCmdPalette();">⌘K Quick Search</button>
                 <button class="pill-btn" onclick="cyclePalette(); updateMobPaletteLabel();" id="mobPaletteBtn">Palette: Cobalt</button>
                 <button class="pill-btn cta" onclick="closeMobNav(); openCvModal();">Resume</button>
             </div>
@@ -2855,10 +2689,27 @@
 
     <div id="toast" role="status" aria-live="polite">Copied!</div>
 
-      <!-- Cyber-AI Screen Pet Robot -->
+    
+  <!-- Command Palette (Ctrl+K) -->
+  <div id="cmdOverlay" class="cmd-overlay" aria-hidden="true" onclick="if(event.target===this)closeCmdPalette()">
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
+      <div class="cmd-input-wrap">
+        <span class="cmd-icon">⌘</span>
+        <input id="cmdInput" type="text" placeholder="Search papers, projects, sections, or actions..." autocomplete="off" oninput="renderCmdResults()" />
+        <button type="button" class="cmd-esc" onclick="closeCmdPalette()">ESC</button>
+      </div>
+      <div id="cmdResults" class="cmd-results" role="listbox"></div>
+    </div>
+  </div>
+  <!-- Cyber-AI Screen Pet Robot -->
   <div id="screenPet" class="screen-pet" aria-label="Interactive AI Robot Companion">
+    <div id="petMenu" class="pet-menu" role="menu" aria-label="AI Companion Quick Actions">
+      <button type="button" class="pet-menu-btn" onclick="petMenuAction('fact')">💬 Fact</button>
+      <button type="button" class="pet-menu-btn" onclick="petMenuAction('theme')">🎨 Theme</button>
+      <button type="button" class="pet-menu-btn" onclick="petMenuAction('resume')">📄 Resume</button>
+    </div>
     <div id="petBubble" class="pet-bubble" role="status" aria-live="polite"></div>
-    <div id="petBody" class="pet-body" title="Drag me or click!">
+    <div id="petBody" class="pet-body" title="Drag me, click, double-click, or right-click!">
       <svg class="pet-svg" viewBox="0 0 80 88" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="petGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -2866,46 +2717,51 @@
             <stop offset="100%" stop-color="var(--accent-2, #a855f7)"/>
           </linearGradient>
         </defs>
-        <!-- Antenna -->
         <line x1="40" y1="14" x2="40" y2="5" stroke="url(#petGrad)" stroke-width="2.5" stroke-linecap="round"/>
         <circle class="pet-orb" cx="40" cy="4.5" r="3.5" fill="var(--accent, #38bdf8)"/>
-        <!-- Left & Right Ears/Sensors -->
         <rect x="10" y="26" width="6" height="14" rx="3" fill="url(#petGrad)" opacity="0.85"/>
         <rect x="64" y="26" width="6" height="14" rx="3" fill="url(#petGrad)" opacity="0.85"/>
-        <!-- Head -->
         <rect x="15" y="14" width="50" height="36" rx="12" fill="#0b1224" stroke="url(#petGrad)" stroke-width="2.2"/>
-        <!-- Visor -->
         <rect x="21" y="21" width="38" height="22" rx="7" fill="#050811" stroke="rgba(126,232,255,0.25)" stroke-width="1"/>
-        <!-- Eyes (tracked by JS) -->
         <g id="petEyes">
           <circle id="petEyeL" cx="32" cy="32" r="4" fill="#38bdf8"/>
           <circle id="petEyeR" cx="48" cy="32" r="4" fill="#38bdf8"/>
           <circle cx="33.2" cy="30.6" r="1.3" fill="#ffffff" opacity="0.85"/>
           <circle cx="49.2" cy="30.6" r="1.3" fill="#ffffff" opacity="0.85"/>
         </g>
-        <!-- Happy Eyes (hidden by default) -->
         <g id="petEyesHappy" style="display:none;">
           <path d="M28 33 Q32 27 36 33" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M44 33 Q48 27 52 33" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
         </g>
-        <!-- Sleepy Eyes (hidden by default) -->
         <g id="petEyesSleep" style="display:none;">
           <line x1="28" y1="32" x2="36" y2="32" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
           <line x1="44" y1="32" x2="52" y2="32" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
         </g>
-        <!-- Torso -->
+        <g id="petEyesHeart" style="display:none;">
+          <path d="M32 36 C27 32 27 27.5 30.2 27.5 C31.5 27.5 32 28.8 32 28.8 C32 28.8 32.5 27.5 33.8 27.5 C37 27.5 37 32 32 36 Z" fill="#f472b6"/>
+          <path d="M48 36 C43 32 43 27.5 46.2 27.5 C47.5 27.5 48 28.8 48 28.8 C48 28.8 48.5 27.5 49.8 27.5 C53 27.5 53 32 48 36 Z" fill="#f472b6"/>
+        </g>
+        <g id="petEyesStar" style="display:none;">
+          <polygon points="32,26.5 33.5,30 37.2,30.3 34.4,32.7 35.2,36.4 32,34.4 28.8,36.4 29.6,32.7 26.8,30.3 30.5,30" fill="#facc15"/>
+          <polygon points="48,26.5 49.5,30 53.2,30.3 50.4,32.7 51.2,36.4 48,34.4 44.8,36.4 45.6,32.7 42.8,30.3 46.5,30" fill="#facc15"/>
+        </g>
+        <g id="petEyesThink" style="display:none;">
+          <circle class="pet-think-d1" cx="31" cy="32" r="2.2" fill="#38bdf8"/>
+          <circle class="pet-think-d2" cx="40" cy="32" r="2.2" fill="#a855f7"/>
+          <circle class="pet-think-d3" cx="49" cy="32" r="2.2" fill="#38bdf8"/>
+        </g>
         <rect x="24" y="52" width="32" height="20" rx="8" fill="#0b1224" stroke="url(#petGrad)" stroke-width="2"/>
-        <!-- Core Chest Light -->
         <circle class="pet-core" cx="40" cy="62" r="4.5" fill="url(#petGrad)"/>
-        <!-- Arms -->
         <path class="pet-arm-l" d="M23 56 Q13 60 15 68" fill="none" stroke="url(#petGrad)" stroke-width="3" stroke-linecap="round"/>
         <path class="pet-arm-r" d="M57 56 Q67 60 65 68" fill="none" stroke="url(#petGrad)" stroke-width="3" stroke-linecap="round"/>
-        <!-- Thruster Flame -->
         <ellipse class="pet-thruster" cx="40" cy="79" rx="9" ry="4" fill="var(--accent, #38bdf8)" opacity="0.45"/>
       </svg>
+      <div id="petSparks" class="pet-sparks"></div>
+      <div class="pet-energy-wrap" title="Training Energy">
+        <div id="petEnergyFill" class="pet-energy-fill"></div>
+      </div>
     </div>
   </div>
-
     <script>
         const OWNER = "Abu Bakar Rakib";
 
@@ -3969,6 +3825,14 @@
             const projVec = new THREE.Vector3();
 
             let _threePaused = false;
+            let nnSurge = 0;
+            window.fireNeuralSignal = function() {
+                nnSurge = 1.0;
+                if (typeof window.petNeuralReact === "function") window.petNeuralReact();
+            };
+            let _vpDownX = 0, _vpDownY = 0;
+            vp.addEventListener("pointerdown", e => { _vpDownX = e.clientX; _vpDownY = e.clientY; });
+            vp.addEventListener("pointerup", e => { if (Math.hypot(e.clientX - _vpDownX, e.clientY - _vpDownY) < 7 && coreShape === "neural") window.fireNeuralSignal(); });
             window.toggleThreePause = function(btn) {
                 _threePaused = !_threePaused;
                 btn.textContent = _threePaused ? "▶ Start" : "⏸ Pause";
@@ -3978,7 +3842,6 @@
             function tick() {
                 requestAnimationFrame(tick);
                 if (_threePaused) {
-                    // Still render so mouse drag is visible while paused
                     renderer.render(scene, camera);
                     return;
                 }
@@ -4022,20 +3885,21 @@
                 shapeGroups[coreShape].rotation.y += (coreShape === "neural" ? 0.0025 : 0.005);
 
                 // === REALISTIC NEURAL NET ANIMATION ===
+                if (nnSurge > 0.005) nnSurge *= 0.945; else nnSurge = 0;
                 if (coreShape === "neural") {
                     const segCount = nnLayerCurves.length;
 
                     // Forward-pass pulses: travel segment-by-segment, scale up at mid-synapse
                     for (let i = 0; i < nnPulses.length; i++) {
                         const p = nnPulses[i];
-                        const u = (t * p.speed + p.offset) % 1;
+                        const u = (t * (p.speed * (1 + nnSurge * 1.45)) + p.offset) % 1;
                         const scaled = u * segCount;
                         const seg = Math.min(segCount - 1, Math.floor(scaled));
                         const frac = scaled - seg;
                         p.pathCurves[seg].getPoint(frac, p.mesh.position);
                         // Pulse brightens and grows as it crosses the synapse midpoint
                         const burst = Math.pow(Math.max(0, Math.sin(frac * Math.PI)), 2.5);
-                        p.mesh.scale.setScalar(0.6 + burst * 1.4);
+                        p.mesh.scale.setScalar((0.6 + burst * 1.4) * (1 + nnSurge * 0.75));
                         p.mesh.children[0].material.opacity = 0.3 + burst * 0.7;
                     }
 
@@ -4278,7 +4142,7 @@
                                 <span>${metaIcons.linkedin} <a href="https://linkedin.com/in/abu-bakar-rakib-9182b9290" target="_blank" rel="noopener">linkedin.com/in/abu-bakar-rakib</a></span>
                                 <span>${metaIcons.github} <a href="https://github.com/Abu-Bakar-Rakib" target="_blank" rel="noopener">github.com/Abu-Bakar-Rakib</a></span>
                                 <span>${cvIcons.edu} <a href="https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></span>
-                                <span>${metaIcons.globe} <a href="https://abu-bakar-rakib.github.io/" target="_blank" rel="noopener">Portfolio</a></span>
+                                <span>${metaIcons.globe} <a href="https://abu-bakar-rakib.github.io/Abu-Bakar-Rakib/" target="_blank" rel="noopener">Portfolio</a></span>
                             </div>
                         </div>
 
@@ -4626,7 +4490,8 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
       else{ el.textContent=word.slice(0,--ci); if(ci===0){deleting=false;ri=(ri+1)%roles.length;return setTimeout(tick,PS);} setTimeout(tick,SD); }
     }
     setTimeout(tick,800);
-  })();  
+  })();
+
   /* ── MOBILE NAVIGATION DRAWER ── */
   function updateMobPaletteLabel() {
     var deskBtn = document.getElementById("paletteBtn");
@@ -4650,84 +4515,189 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
     drawer.setAttribute("aria-hidden", "true");
     if (btn) btn.setAttribute("aria-expanded", "false");
   }
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closeMobNav();
-  });
-  
-  /* ── CYBER-AI ROBOT SCREEN PET ── */
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeMobNav(); });
+
+  /* ── BIT01_JS_START ── */
   (function() {
     var pet = document.getElementById("screenPet");
     var body = document.getElementById("petBody");
     var bubble = document.getElementById("petBubble");
+    var menu = document.getElementById("petMenu");
+    var sparks = document.getElementById("petSparks");
+    var energyFill = document.getElementById("petEnergyFill");
     var eyeL = document.getElementById("petEyeL");
     var eyeR = document.getElementById("petEyeR");
     var eyesNormal = document.getElementById("petEyes");
     var eyesHappy = document.getElementById("petEyesHappy");
     var eyesSleep = document.getElementById("petEyesSleep");
+    var eyesHeart = document.getElementById("petEyesHeart");
+    var eyesStar = document.getElementById("petEyesStar");
+    var eyesThink = document.getElementById("petEyesThink");
     if (!pet || !body) return;
 
     var quips = [
-      "Hi! I'm BIT-01, Abu Bakar's AI buddy.",
       "13 IEEE & ACM papers accepted!",
       "Try dragging the 3D Neural Net above.",
       "Loss converging... epoch 42 ✨",
       "Type 'whoami' in the CLI terminal!",
-      "55+ open-source ML repos on GitHub."
+      "55+ open-source ML repos on GitHub.",
+      "Right-click me for quick actions!"
     ];
     var quipIdx = 0;
+    var energy = 20;
     var bubbleTimer = null;
     var idleTimer = null;
+    var moodTimer = null;
     var isSleeping = false;
+    var userMoved = false;
+    var roamX = 22;
+    var roamDir = 1;
 
-    function showBubble(msg, duration) {
+    function showBubble(msg, duration, withThink) {
       if (!bubble) return;
-      bubble.textContent = msg;
-      bubble.classList.add("show");
       clearTimeout(bubbleTimer);
+      if (withThink) {
+        setEyeMood("think", 340);
+        setTimeout(function() {
+          bubble.textContent = msg;
+          bubble.classList.add("show");
+        }, 320);
+      } else {
+        bubble.textContent = msg;
+        bubble.classList.add("show");
+      }
       bubbleTimer = setTimeout(function() {
         bubble.classList.remove("show");
-      }, duration || 3400);
+      }, (duration || 3400) + (withThink ? 320 : 0));
     }
 
-    function setEyeMood(mood) {
-      if (!eyesNormal || !eyesHappy || !eyesSleep) return;
-      eyesNormal.style.display = mood === "normal" ? "inline" : "none";
-      eyesHappy.style.display = mood === "happy" ? "inline" : "none";
-      eyesSleep.style.display = mood === "sleep" ? "inline" : "none";
+    function setEyeMood(mood, revertMs) {
+      var map = { normal: eyesNormal, happy: eyesHappy, sleep: eyesSleep, heart: eyesHeart, star: eyesStar, think: eyesThink };
+      Object.keys(map).forEach(function(k) {
+        if (map[k]) map[k].style.display = k === mood ? "inline" : "none";
+      });
+      clearTimeout(moodTimer);
+      if (revertMs) {
+        moodTimer = setTimeout(function() { if (!isSleeping) setEyeMood("normal"); }, revertMs);
+      }
+    }
+
+    function burstSparks(count) {
+      if (!sparks) return;
+      var n = count || 10;
+      for (var i = 0; i < n; i++) {
+        var sp = document.createElement("span");
+        sp.className = "pet-spark";
+        var angle = (Math.PI * 2 * i) / n + (Math.random() * 0.4);
+        var dist = 28 + Math.random() * 26;
+        sp.style.setProperty("--sx", Math.round(Math.cos(angle) * dist) + "px");
+        sp.style.setProperty("--sy", Math.round(Math.sin(angle) * dist) + "px");
+        sp.style.background = i % 2 === 0 ? "var(--accent, #38bdf8)" : "var(--accent-2, #a855f7)";
+        sparks.appendChild(sp);
+        setTimeout((function(el){ return function(){ if (el.parentNode) el.parentNode.removeChild(el); }; })(sp), 680);
+      }
+    }
+
+    function chargeEnergy() {
+      energy += 20;
+      if (energy >= 100) {
+        energy = 100;
+        if (energyFill) energyFill.style.width = "100%";
+        burstSparks(14);
+        setEyeMood("star", 1600);
+        showBubble("Model 100% trained! 🚀", 3200);
+        setTimeout(function() { energy = 20; if (energyFill) energyFill.style.width = "20%"; }, 1200);
+        return true;
+      }
+      if (energyFill) energyFill.style.width = energy + "%";
+      return false;
     }
 
     function resetIdle() {
-      if (isSleeping) {
-        isSleeping = false;
-        setEyeMood("normal");
-      }
+      if (isSleeping) { isSleeping = false; setEyeMood("normal"); }
       clearTimeout(idleTimer);
       idleTimer = setTimeout(function() {
         isSleeping = true;
+        body.classList.remove("roam-left", "roam-right");
         setEyeMood("sleep");
       }, 15000);
     }
 
+    window.petNeuralReact = function() {
+      resetIdle();
+      setEyeMood("star", 1300);
+      burstSparks(8);
+      showBubble("Forward pass complete! ⚡🧠", 2600);
+    };
+
     window.pokeScreenPet = function() {
       resetIdle();
+      if (menu) menu.classList.remove("open");
       body.classList.remove("jump");
       void body.offsetWidth;
       body.classList.add("jump");
-      setEyeMood("happy");
-      showBubble(quips[quipIdx % quips.length], 3400);
-      quipIdx++;
-      setTimeout(function() {
-        if (!isSleeping) setEyeMood("normal");
-      }, 950);
+      if (!chargeEnergy()) {
+        setEyeMood("happy", 950);
+        showBubble(quips[quipIdx % quips.length], 3200, true);
+        quipIdx++;
+      }
     };
 
-    // Eye tracking toward cursor
+    body.addEventListener("dblclick", function(e) {
+      e.preventDefault();
+      resetIdle();
+      body.classList.remove("flip");
+      void body.offsetWidth;
+      body.classList.add("flip");
+      burstSparks(12);
+      setEyeMood("star", 1200);
+      showBubble("360° Tensor flip! 🌀", 2600);
+      setTimeout(function() { body.classList.remove("flip"); }, 700);
+    });
+
+    function openPetMenu() {
+      if (!menu) return;
+      resetIdle();
+      menu.classList.toggle("open");
+    }
+    body.addEventListener("contextmenu", function(e) { e.preventDefault(); openPetMenu(); });
+    window.petMenuAction = function(action) {
+      if (menu) menu.classList.remove("open");
+      if (action === "fact") window.pokeScreenPet();
+      else if (action === "theme" && typeof window.cyclePalette === "function") window.cyclePalette();
+      else if (action === "resume" && typeof window.openCvModal === "function") window.openCvModal();
+    };
+    document.addEventListener("click", function(e) {
+      if (menu && menu.classList.contains("open") && !e.target.closest("#screenPet")) menu.classList.remove("open");
+    });
+
+    if (typeof window.copyEmail === "function") {
+      var _origCopyEmail = window.copyEmail;
+      window.copyEmail = function() {
+        _origCopyEmail.apply(this, arguments);
+        resetIdle(); setEyeMood("heart", 1800); showBubble("Email copied! Let's connect ♥", 2800);
+      };
+    }
+    if (typeof window.openCvModal === "function") {
+      var _origOpenCv = window.openCvModal;
+      window.openCvModal = function() {
+        _origOpenCv.apply(this, arguments);
+        resetIdle(); setEyeMood("heart", 1600); showBubble("Opening Abu Bakar's Resume 📄", 2600);
+      };
+    }
+    if (typeof window.cyclePalette === "function") {
+      var _origCyclePal = window.cyclePalette;
+      window.cyclePalette = function() {
+        _origCyclePal.apply(this, arguments);
+        resetIdle(); setEyeMood("star", 1400); burstSparks(8); showBubble("New palette looks sleek! ✨", 2400);
+      };
+    }
+
     window.addEventListener("mousemove", function(e) {
       resetIdle();
       if (!eyeL || !eyeR || isSleeping) return;
       var rect = body.getBoundingClientRect();
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
+      var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
       var dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 260));
       var dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 260));
       eyeL.setAttribute("cx", (32 + dx * 2.4).toFixed(1));
@@ -4735,61 +4705,207 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
       eyeR.setAttribute("cx", (48 + dx * 2.4).toFixed(1));
       eyeR.setAttribute("cy", (32 + dy * 2.0).toFixed(1));
     }, { passive: true });
-
     window.addEventListener("scroll", resetIdle, { passive: true });
 
-    // Drag anywhere with mouse or touch (click if moved <= 5px)
-    var dragging = false, dragMoved = false;
-    var startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
+    var dragging = false, dragMoved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0, longPressTimer = null;
     body.addEventListener("pointerdown", function(e) {
-      e.preventDefault();
       if (e.button !== 0 && e.pointerType === "mouse") return;
+      e.preventDefault();
       resetIdle();
-      dragging = true;
-      dragMoved = false;
+      body.classList.remove("roam-left", "roam-right");
+      dragging = true; dragMoved = false;
       var rect = pet.getBoundingClientRect();
-      startX = e.clientX;
-      startY = e.clientY;
-      origLeft = rect.left;
-      origTop = rect.top;
+      startX = e.clientX; startY = e.clientY; origLeft = rect.left; origTop = rect.top;
       pet.style.transition = "none";
       if (body.setPointerCapture) body.setPointerCapture(e.pointerId);
+      if (e.pointerType !== "mouse") {
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(function() { if (!dragMoved) { dragging = false; openPetMenu(); } }, 520);
+      }
     });
-
     window.addEventListener("pointermove", function(e) {
       if (!dragging) return;
-      var dx = e.clientX - startX;
-      var dy = e.clientY - startY;
-      if (Math.hypot(dx, dy) > 5) dragMoved = true;
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 5) { dragMoved = true; clearTimeout(longPressTimer); }
       if (!dragMoved) return;
+      userMoved = true;
       var maxLeft = Math.max(0, window.innerWidth - pet.offsetWidth);
       var maxTop = Math.max(0, window.innerHeight - pet.offsetHeight);
-      var nextLeft = Math.max(0, Math.min(maxLeft, origLeft + dx));
-      var nextTop = Math.max(0, Math.min(maxTop, origTop + dy));
-      pet.style.left = nextLeft + "px";
-      pet.style.top = nextTop + "px";
+      pet.style.left = Math.max(0, Math.min(maxLeft, origLeft + dx)) + "px";
+      pet.style.top = Math.max(0, Math.min(maxTop, origTop + dy)) + "px";
       pet.style.bottom = "auto";
     });
-
     window.addEventListener("pointerup", function() {
+      clearTimeout(longPressTimer);
       if (!dragging) return;
-      dragging = false;
-      pet.style.transition = "";
+      dragging = false; pet.style.transition = "";
       if (!dragMoved) window.pokeScreenPet();
     });
 
-    // Greet visitor with "Helloo!" then "It's me, Abu Bakar's buddy!"
+    setInterval(function() {
+      if (dragging || isSleeping || userMoved || (menu && menu.classList.contains("open"))) return;
+      var maxRoam = window.innerWidth <= 740 ? 110 : 220;
+      roamX += roamDir * 14;
+      if (roamX >= maxRoam) { roamX = maxRoam; roamDir = -1; }
+      if (roamX <= 14) { roamX = 14; roamDir = 1; }
+      pet.style.left = roamX + "px";
+      body.classList.toggle("roam-right", roamDir > 0);
+      body.classList.toggle("roam-left", roamDir < 0);
+    }, 900);
+
+    var seenSections = { observatory: true };
+    var sectionMsgs = {
+      "cli-terminal": "Try typing 'help' or 'whoami' 💻",
+      "education": "B.Sc. in CSE at IUBAT 🎓",
+      "skills3d": "Drag the 3D Skill Cube! 🧊",
+      "publications": "13 IEEE & ACM papers accepted! 📄",
+      "projects": "Swipe or click project cards 🚀",
+      "activities": "IEEE CS & BASIS leadership 🌟",
+      "contact": "Copy email to connect! ✉️"
+    };
     setTimeout(function() {
-      showBubble("Helloo! 👋🤖", 2600);
-    }, 600);
-    setTimeout(function() {
-      showBubble("Hi! I'm BIT-01, Abu Bakar's AI buddy", 3400);
-    }, 3500);
+      if (!("IntersectionObserver" in window)) return;
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !seenSections[entry.target.id]) {
+            seenSections[entry.target.id] = true;
+            if (sectionMsgs[entry.target.id]) { resetIdle(); showBubble(sectionMsgs[entry.target.id], 3000, true); }
+          }
+        });
+      }, { threshold: 0.35 });
+      Object.keys(sectionMsgs).forEach(function(id) { var el = document.getElementById(id); if (el) obs.observe(el); });
+    }, 7500);
+
+    setTimeout(function() { showBubble("Helloo! 👋🤖", 2600); }, 600);
+    setTimeout(function() { showBubble("Hi! I'm BIT-01, Abu Bakar's AI buddy", 3400); }, 3500);
     resetIdle();
   })();
-  </script>
+    
+  /* ── COMMAND PALETTE (Ctrl+K) ── */
+  (function() {
+    var overlay = document.getElementById("cmdOverlay");
+    var input = document.getElementById("cmdInput");
+    var resultsEl = document.getElementById("cmdResults");
+    if (!overlay || !input || !resultsEl) return;
 
+    var cmdActiveIdx = 0;
+    var currentItems = [];
+
+    function buildIndex() {
+      var items = [
+        { title: "3D Neural Core", sub: "Jump to hero & interactive 3D neural network", tag: "Section", run: function(){ location.hash = "#observatory"; } },
+        { title: "Interactive CLI Terminal", sub: "Run commands like whoami, papers, education", tag: "Section", run: function(){ location.hash = "#cli-terminal"; } },
+        { title: "Education", sub: "B.Sc. in CSE (IUBAT), HSC, SSC", tag: "Section", run: function(){ location.hash = "#education"; } },
+        { title: "3D Skill Cube", sub: "Explore ML, DL, NLP, Vision, and Cloud skills", tag: "Section", run: function(){ location.hash = "#skills3d"; } },
+        { title: "Research Publications", sub: "13 IEEE & ACM accepted papers", tag: "Section", run: function(){ location.hash = "#publications"; } },
+        { title: "Featured Projects", sub: "25+ ML/DL & software systems", tag: "Section", run: function(){ location.hash = "#projects"; } },
+        { title: "Extracurricular Activities", sub: "IEEE CS, Unisia Journal, BASIS, Rotaract", tag: "Section", run: function(){ location.hash = "#activities"; } },
+        { title: "Contact & Socials", sub: "Email, GitHub, Google Scholar, LinkedIn", tag: "Section", run: function(){ location.hash = "#contact"; } },
+        { title: "Copy Email Address", sub: "rakibcdp@gmail.com", tag: "Action", run: function(){ if (typeof copyEmail === "function") copyEmail(); } },
+        { title: "Open Resume / CV", sub: "View or download 2-page PDF resume", tag: "Action", run: function(){ if (typeof openCvModal === "function") openCvModal(); } },
+        { title: "Switch Color Palette", sub: "Cycle Cobalt, Solar, and Arctic themes", tag: "Action", run: function(){ if (typeof cyclePalette === "function") cyclePalette(); } },
+        { title: "Fire 3D Neural Signal", sub: "Trigger a forward-pass pulse in the 3D network", tag: "Action", run: function(){ location.hash = "#observatory"; if (typeof fireNeuralSignal === "function") fireNeuralSignal(); } }
+      ];
+      if (typeof PUBLICATIONS !== "undefined") {
+        PUBLICATIONS.forEach(function(p) {
+          items.push({
+            title: p.title,
+            sub: p.venueShort + " · " + p.domain,
+            tag: "Paper",
+            run: function() {
+              var s = document.getElementById("pubSearch");
+              if (s) { s.value = p.title.slice(0, 28); if (typeof renderPubs === "function") renderPubs(); }
+              var sec = document.getElementById("publications");
+              if (sec) sec.scrollIntoView({ behavior: "smooth" });
+            }
+          });
+        });
+      }
+      if (typeof PROJECTS !== "undefined") {
+        PROJECTS.forEach(function(pr) {
+          items.push({
+            title: pr.title,
+            sub: pr.tags.slice(0, 3).join(" · "),
+            tag: "Project",
+            run: function() {
+              if (pr.url) window.open(pr.url, "_blank", "noopener");
+              else { var sec = document.getElementById("projects"); if (sec) sec.scrollIntoView({ behavior: "smooth" }); }
+            }
+          });
+        });
+      }
+      return items;
+    }
+
+    window.openCmdPalette = function() {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      input.value = "";
+      cmdActiveIdx = 0;
+      renderCmdResults();
+      setTimeout(function() { input.focus(); }, 30);
+    };
+
+    window.closeCmdPalette = function() {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+    };
+
+    window.renderCmdResults = function() {
+      var q = (input.value || "").trim().toLowerCase();
+      var all = buildIndex();
+      currentItems = all.filter(function(it) {
+        if (!q) return true;
+        return (it.title + " " + it.sub + " " + it.tag).toLowerCase().includes(q);
+      }).slice(0, 12);
+      if (cmdActiveIdx >= currentItems.length) cmdActiveIdx = 0;
+
+      if (!currentItems.length) {
+        resultsEl.innerHTML = '<div style="padding:1.2rem; text-align:center; color:var(--ink-muted); font-size:0.85rem;">No matching items found.</div>';
+        return;
+      }
+
+      resultsEl.innerHTML = currentItems.map(function(it, idx) {
+        return '<button type="button" class="cmd-item' + (idx === cmdActiveIdx ? ' active' : '') + '" data-cmd-idx="' + idx + '">' +
+          '<div><div class="cmd-item-title">' + it.title + '</div><div class="cmd-item-sub">' + it.sub + '</div></div>' +
+          '<span class="cmd-item-tag">' + it.tag + '</span></button>';
+      }).join("");
+
+      resultsEl.querySelectorAll(".cmd-item").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var i = Number(btn.getAttribute("data-cmd-idx"));
+          closeCmdPalette();
+          if (currentItems[i]) currentItems[i].run();
+        });
+      });
+    };
+
+    document.addEventListener("keydown", function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (overlay.classList.contains("open")) closeCmdPalette();
+        else openCmdPalette();
+      } else if (e.key === "Escape" && overlay.classList.contains("open")) {
+        closeCmdPalette();
+      } else if (overlay.classList.contains("open") && currentItems.length) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          cmdActiveIdx = (cmdActiveIdx + 1) % currentItems.length;
+          renderCmdResults();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          cmdActiveIdx = (cmdActiveIdx - 1 + currentItems.length) % currentItems.length;
+          renderCmdResults();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          var chosen = currentItems[cmdActiveIdx];
+          closeCmdPalette();
+          if (chosen) chosen.run();
+        }
+      }
+    });
+  })();
+    </script>
 </body>
 
 </html>
