@@ -2106,6 +2106,177 @@
                 height: 310px;
             }
         }
+    
+        /* ── CYBER-AI ROBOT SCREEN PET ── */
+        .screen-pet {
+            position: fixed;
+            left: 1.4rem;
+            bottom: 1.4rem;
+            z-index: 950;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            pointer-events: none;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pet-body {
+            position: relative;
+            width: 68px;
+            height: 76px;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            pointer-events: auto;
+            animation: petFloat 3.2s ease-in-out infinite;
+            filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.22));
+            transition: transform 0.2s ease;
+        }
+        .pet-body:active {
+            cursor: grabbing;
+        }
+        .pet-body:hover {
+            transform: scale(1.08);
+        }
+        .pet-body.jump {
+            animation: petJump 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pet-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        .pet-orb {
+            animation: petPulse 1.8s ease-in-out infinite;
+        }
+        .pet-thruster {
+            animation: petThrust 0.6s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+        .pet-arm-r {
+            transform-origin: 57px 56px;
+        }
+        .screen-pet:hover .pet-arm-r {
+            animation: petWave 0.6s ease-in-out infinite alternate;
+        }
+        .pet-bubble {
+            position: relative;
+            margin-bottom: 0.45rem;
+            padding: 0.45rem 0.78rem;
+            max-width: 215px;
+            border-radius: 12px 12px 12px 4px;
+            background: rgba(10, 15, 30, 0.92);
+            border: 1px solid var(--border-glow, rgba(56, 189, 248, 0.45));
+            color: var(--ink, #f8fafc);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            line-height: 1.35;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(6px) scale(0.95);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            pointer-events: none;
+        }
+        .pet-bubble.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .pet-hide-btn {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: rgba(10, 15, 30, 0.9);
+            color: var(--ink-muted, #94a3b8);
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            opacity: 0;
+            transition: opacity 0.2s, color 0.2s, border-color 0.2s;
+            z-index: 2;
+        }
+        .screen-pet:hover .pet-hide-btn,
+        .screen-pet:focus-within .pet-hide-btn {
+            opacity: 1;
+        }
+        .pet-hide-btn:hover {
+            color: var(--ink);
+            border-color: var(--border-glow);
+        }
+        .pet-restore-btn {
+            position: fixed;
+            left: 1.2rem;
+            bottom: 1.2rem;
+            z-index: 950;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            background: rgba(10, 15, 30, 0.85);
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(56, 189, 248, 0.2);
+        }
+        .pet-restore-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent, #38bdf8), var(--accent-2, #a855f7));
+            animation: petPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes petFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes petJump {
+            0% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-20px) scale(1.08); }
+            100% { transform: translateY(0) scale(1); }
+        }
+        @keyframes petWave {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-28deg); }
+        }
+        @keyframes petThrust {
+            0% { opacity: 0.25; transform: scaleX(0.85); }
+            100% { opacity: 0.6; transform: scaleX(1.1); }
+        }
+        @keyframes petPulse {
+            0%, 100% { opacity: 0.65; }
+            50% { opacity: 1; }
+        }
+        @media (max-width: 740px) {
+            .screen-pet {
+                left: 0.75rem;
+                bottom: 0.85rem;
+            }
+            .pet-body {
+                width: 54px;
+                height: 60px;
+            }
+            .pet-hide-btn {
+                opacity: 0.85;
+            }
+            .pet-bubble {
+                max-width: 175px;
+                font-size: 0.68rem;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pet-body, .pet-orb, .pet-thruster {
+                animation: none !important;
+            }
+        }
     </style>
 </head>
 
@@ -2732,6 +2903,61 @@
 
     <div id="toast" role="status" aria-live="polite">Copied!</div>
 
+      <!-- Cyber-AI Screen Pet Robot -->
+  <div id="screenPet" class="screen-pet" aria-label="Interactive AI Robot Companion">
+    <div id="petBubble" class="pet-bubble" role="status" aria-live="polite"></div>
+    <button id="petHideBtn" class="pet-hide-btn" onclick="event.stopPropagation(); toggleScreenPet();" title="Minimize bot" aria-label="Minimize robot">&#10005;</button>
+    <div id="petBody" class="pet-body" title="Drag me or click!">
+      <svg class="pet-svg" viewBox="0 0 80 88" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="petGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--accent, #38bdf8)"/>
+            <stop offset="100%" stop-color="var(--accent-2, #a855f7)"/>
+          </linearGradient>
+        </defs>
+        <!-- Antenna -->
+        <line x1="40" y1="14" x2="40" y2="5" stroke="url(#petGrad)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle class="pet-orb" cx="40" cy="4.5" r="3.5" fill="var(--accent, #38bdf8)"/>
+        <!-- Left & Right Ears/Sensors -->
+        <rect x="10" y="26" width="6" height="14" rx="3" fill="url(#petGrad)" opacity="0.85"/>
+        <rect x="64" y="26" width="6" height="14" rx="3" fill="url(#petGrad)" opacity="0.85"/>
+        <!-- Head -->
+        <rect x="15" y="14" width="50" height="36" rx="12" fill="#0b1224" stroke="url(#petGrad)" stroke-width="2.2"/>
+        <!-- Visor -->
+        <rect x="21" y="21" width="38" height="22" rx="7" fill="#050811" stroke="rgba(126,232,255,0.25)" stroke-width="1"/>
+        <!-- Eyes (tracked by JS) -->
+        <g id="petEyes">
+          <circle id="petEyeL" cx="32" cy="32" r="4" fill="#38bdf8"/>
+          <circle id="petEyeR" cx="48" cy="32" r="4" fill="#38bdf8"/>
+          <circle cx="33.2" cy="30.6" r="1.3" fill="#ffffff" opacity="0.85"/>
+          <circle cx="49.2" cy="30.6" r="1.3" fill="#ffffff" opacity="0.85"/>
+        </g>
+        <!-- Happy Eyes (hidden by default) -->
+        <g id="petEyesHappy" style="display:none;">
+          <path d="M28 33 Q32 27 36 33" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M44 33 Q48 27 52 33" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <!-- Sleepy Eyes (hidden by default) -->
+        <g id="petEyesSleep" style="display:none;">
+          <line x1="28" y1="32" x2="36" y2="32" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="44" y1="32" x2="52" y2="32" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <!-- Torso -->
+        <rect x="24" y="52" width="32" height="20" rx="8" fill="#0b1224" stroke="url(#petGrad)" stroke-width="2"/>
+        <!-- Core Chest Light -->
+        <circle class="pet-core" cx="40" cy="62" r="4.5" fill="url(#petGrad)"/>
+        <!-- Arms -->
+        <path class="pet-arm-l" d="M23 56 Q13 60 15 68" fill="none" stroke="url(#petGrad)" stroke-width="3" stroke-linecap="round"/>
+        <path class="pet-arm-r" d="M57 56 Q67 60 65 68" fill="none" stroke="url(#petGrad)" stroke-width="3" stroke-linecap="round"/>
+        <!-- Thruster Flame -->
+        <ellipse class="pet-thruster" cx="40" cy="79" rx="9" ry="4" fill="var(--accent, #38bdf8)" opacity="0.45"/>
+      </svg>
+    </div>
+  </div>
+  <button id="petRestoreBtn" class="pet-restore-btn" onclick="toggleScreenPet()" title="Wake AI Companion" aria-label="Show robot companion" style="display:none;">
+    <span class="pet-restore-dot"></span>
+  </button>
+
     <script>
         const OWNER = "Abu Bakar Rakib";
 
@@ -3316,6 +3542,7 @@
                             <span class="mini-tag" style="color:var(--accent);">${p.publisher} · ${p.year}</span>
                             <span class="mini-tag">${p.venueShort}</span>
                             <span class="mini-tag">${p.domain}</span>
+                            <span class="mini-tag" style="margin-left:auto; color:#34d399; border-color:rgba(52,211,153,0.35); background:rgba(52,211,153,0.08);">Accepted</span>
                         </div>
                         <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.06rem; line-height:1.35;">${p.title}</h3>
                         <p class="pub-auth" style="font-size:0.85rem; color:var(--ink-2); margin-top:0.45rem;">${formatAuthors(p.authors)}</p>
@@ -4478,7 +4705,154 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
   document.addEventListener("keydown", function(e) {
     if (e.key === "Escape") closeMobNav();
   });
+  
+  /* ── CYBER-AI ROBOT SCREEN PET ── */
+  (function() {
+    var pet = document.getElementById("screenPet");
+    var body = document.getElementById("petBody");
+    var bubble = document.getElementById("petBubble");
+    var eyeL = document.getElementById("petEyeL");
+    var eyeR = document.getElementById("petEyeR");
+    var eyesNormal = document.getElementById("petEyes");
+    var eyesHappy = document.getElementById("petEyesHappy");
+    var eyesSleep = document.getElementById("petEyesSleep");
+    var restoreBtn = document.getElementById("petRestoreBtn");
+    if (!pet || !body) return;
+
+    var quips = [
+      "Hi! I'm BIT-01, Abu Bakar's AI buddy.",
+      "13 IEEE & ACM papers accepted!",
+      "Try dragging the 3D Neural Net above.",
+      "Loss converging... epoch 42 ✨",
+      "Type 'whoami' in the CLI terminal!",
+      "55+ open-source ML repos on GitHub."
+    ];
+    var quipIdx = 0;
+    var bubbleTimer = null;
+    var idleTimer = null;
+    var isSleeping = false;
+
+    function showBubble(msg, duration) {
+      if (!bubble) return;
+      bubble.textContent = msg;
+      bubble.classList.add("show");
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(function() {
+        bubble.classList.remove("show");
+      }, duration || 3400);
+    }
+
+    function setEyeMood(mood) {
+      if (!eyesNormal || !eyesHappy || !eyesSleep) return;
+      eyesNormal.style.display = mood === "normal" ? "inline" : "none";
+      eyesHappy.style.display = mood === "happy" ? "inline" : "none";
+      eyesSleep.style.display = mood === "sleep" ? "inline" : "none";
+    }
+
+    function resetIdle() {
+      if (isSleeping) {
+        isSleeping = false;
+        setEyeMood("normal");
+      }
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function() {
+        isSleeping = true;
+        setEyeMood("sleep");
+      }, 15000);
+    }
+
+    window.pokeScreenPet = function() {
+      resetIdle();
+      body.classList.remove("jump");
+      void body.offsetWidth;
+      body.classList.add("jump");
+      setEyeMood("happy");
+      showBubble(quips[quipIdx % quips.length], 3400);
+      quipIdx++;
+      setTimeout(function() {
+        if (!isSleeping) setEyeMood("normal");
+      }, 950);
+    };
+
+    window.toggleScreenPet = function() {
+      var hidden = pet.style.display === "none";
+      pet.style.display = hidden ? "flex" : "none";
+      if (restoreBtn) restoreBtn.style.display = hidden ? "none" : "flex";
+      if (hidden) {
+        resetIdle();
+        showBubble("Rebooted! Ready to assist.", 2400);
+      }
+    };
+
+    // Eye tracking toward cursor
+    window.addEventListener("mousemove", function(e) {
+      resetIdle();
+      if (!eyeL || !eyeR || isSleeping) return;
+      var rect = body.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      var dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 260));
+      var dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 260));
+      eyeL.setAttribute("cx", (32 + dx * 2.4).toFixed(1));
+      eyeL.setAttribute("cy", (32 + dy * 2.0).toFixed(1));
+      eyeR.setAttribute("cx", (48 + dx * 2.4).toFixed(1));
+      eyeR.setAttribute("cy", (32 + dy * 2.0).toFixed(1));
+    }, { passive: true });
+
+    window.addEventListener("scroll", resetIdle, { passive: true });
+
+    // Drag anywhere with mouse or touch (click if moved <= 5px)
+    var dragging = false, dragMoved = false;
+    var startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+    body.addEventListener("pointerdown", function(e) {
+      e.preventDefault();
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      resetIdle();
+      dragging = true;
+      dragMoved = false;
+      var rect = pet.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      origLeft = rect.left;
+      origTop = rect.top;
+      pet.style.transition = "none";
+      if (body.setPointerCapture) body.setPointerCapture(e.pointerId);
+    });
+
+    window.addEventListener("pointermove", function(e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 5) dragMoved = true;
+      if (!dragMoved) return;
+      var maxLeft = Math.max(0, window.innerWidth - pet.offsetWidth);
+      var maxTop = Math.max(0, window.innerHeight - pet.offsetHeight);
+      var nextLeft = Math.max(0, Math.min(maxLeft, origLeft + dx));
+      var nextTop = Math.max(0, Math.min(maxTop, origTop + dy));
+      pet.style.left = nextLeft + "px";
+      pet.style.top = nextTop + "px";
+      pet.style.bottom = "auto";
+    });
+
+    window.addEventListener("pointerup", function() {
+      if (!dragging) return;
+      dragging = false;
+      pet.style.transition = "";
+      if (!dragMoved) window.pokeScreenPet();
+    });
+
+    // Greet visitor with "Helloo!" then "It's me, Abu Bakar's buddy!"
+    setTimeout(function() {
+      showBubble("Helloo! 👋🤖", 2600);
+    }, 600);
+    setTimeout(function() {
+      showBubble("Hi! I'm BIT-01, Abu Bakar's AI buddy", 3400);
+    }, 3500);
+    resetIdle();
+  })();
   </script>
+
 </body>
 
 </html>
