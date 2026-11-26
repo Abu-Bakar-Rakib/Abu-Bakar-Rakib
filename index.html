@@ -2188,63 +2188,7 @@
             border-color: rgba(2, 132, 199, 0.35);
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
         }
-        html[data-palette="arctic"] .pet-hide-btn {
-            background: rgba(255, 255, 255, 0.94);
-            color: #334155;
-            border-color: rgba(15, 23, 42, 0.18);
-        }
-        .pet-hide-btn {
-            position: absolute;
-            top: -6px;
-            right: -6px;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            background: rgba(10, 15, 30, 0.9);
-            color: var(--ink-muted, #94a3b8);
-            font-size: 0.65rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            pointer-events: auto;
-            opacity: 0;
-            transition: opacity 0.2s, color 0.2s, border-color 0.2s;
-            z-index: 2;
-        }
-        .screen-pet:hover .pet-hide-btn,
-        .screen-pet:focus-within .pet-hide-btn {
-            opacity: 1;
-        }
-        .pet-hide-btn:hover {
-            color: var(--ink);
-            border-color: var(--border-glow);
-        }
-        .pet-restore-btn {
-            position: fixed;
-            left: 1.2rem;
-            bottom: 1.2rem;
-            z-index: 950;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(56, 189, 248, 0.45);
-            background: rgba(10, 15, 30, 0.85);
-            backdrop-filter: blur(8px);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 16px rgba(56, 189, 248, 0.2);
-        }
-        .pet-restore-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent, #38bdf8), var(--accent-2, #a855f7));
-            animation: petPulse 1.8s ease-in-out infinite;
-        }
+        html[data-palette="arctic"]
         @keyframes petFloat {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-7px); }
@@ -2274,9 +2218,6 @@
             .pet-body {
                 width: 54px;
                 height: 60px;
-            }
-            .pet-hide-btn {
-                opacity: 0.85;
             }
             .pet-bubble {
                 max-width: 175px;
@@ -2917,7 +2858,6 @@
       <!-- Cyber-AI Screen Pet Robot -->
   <div id="screenPet" class="screen-pet" aria-label="Interactive AI Robot Companion">
     <div id="petBubble" class="pet-bubble" role="status" aria-live="polite"></div>
-    <button id="petHideBtn" class="pet-hide-btn" onclick="event.stopPropagation(); toggleScreenPet();" title="Minimize bot" aria-label="Minimize robot">&#10005;</button>
     <div id="petBody" class="pet-body" title="Drag me or click!">
       <svg class="pet-svg" viewBox="0 0 80 88" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -2965,9 +2905,6 @@
       </svg>
     </div>
   </div>
-  <button id="petRestoreBtn" class="pet-restore-btn" onclick="toggleScreenPet()" title="Wake AI Companion" aria-label="Show robot companion" style="display:none;">
-    <span class="pet-restore-dot"></span>
-  </button>
 
     <script>
         const OWNER = "Abu Bakar Rakib";
@@ -4727,7 +4664,6 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
     var eyesNormal = document.getElementById("petEyes");
     var eyesHappy = document.getElementById("petEyesHappy");
     var eyesSleep = document.getElementById("petEyesSleep");
-    var restoreBtn = document.getElementById("petRestoreBtn");
     if (!pet || !body) return;
 
     var quips = [
@@ -4783,16 +4719,6 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
       setTimeout(function() {
         if (!isSleeping) setEyeMood("normal");
       }, 950);
-    };
-
-    window.toggleScreenPet = function() {
-      var hidden = pet.style.display === "none";
-      pet.style.display = hidden ? "flex" : "none";
-      if (restoreBtn) restoreBtn.style.display = hidden ? "none" : "flex";
-      if (hidden) {
-        resetIdle();
-        showBubble("Rebooted! Ready to assist.", 2400);
-      }
     };
 
     // Eye tracking toward cursor
