@@ -2164,10 +2164,40 @@
             z-index: 1450; pointer-events: none; display: none;
         }
         #warpCanvas.active { display: block; }
+    
+        /* ── READING PROGRESS BAR & PRO MODALS ── */
+        #scrollProgressBar {
+            position: fixed; top: 0; left: 0; width: 0%; height: 2.5px; z-index: 2000;
+            background: linear-gradient(90deg, var(--accent, #38bdf8), var(--accent-2, #a855f7));
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.55); pointer-events: none; transition: width 0.08s linear;
+        }
+        .pro-modal-backdrop {
+            position: fixed; inset: 0; z-index: 1650;
+            background: rgba(2, 6, 16, 0.76); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            display: none; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .pro-modal-backdrop.open { display: flex; }
+        .pro-modal-card {
+            width: min(520px, 100%); padding: 1.45rem; border-radius: 18px;
+            background: var(--surface-solid, #0a0f1e); border: 1px solid var(--border-glow, rgba(56, 189, 248, 0.45));
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); color: var(--ink, #f8fafc);
+        }
+        .pro-modal-head { display: flex; align-items: center; justify-content: space-between; }
+        #projGrid .cf-card { cursor: pointer; }
+    
+        /* ── BIT-01 DANCE & PEEK ANIMATIONS ── */
+        .pet-body.dance { animation: petDance 0.42s ease-in-out infinite alternate !important; }
+        .pet-body.dance .pet-arm-l { transform-origin: 23px 56px; animation: petWaveL 0.35s ease-in-out infinite alternate !important; }
+        .pet-body.dance .pet-arm-r { animation: petWave 0.35s ease-in-out infinite alternate-reverse !important; }
+        @keyframes petDance { 0%{transform:translateY(0) rotate(-8deg) scale(1.03)} 100%{transform:translateY(-10px) rotate(8deg) scale(1.06)} }
+        @keyframes petWaveL { 0%{transform:rotate(0deg)} 100%{transform:rotate(30deg)} }
+        .pet-body.peek .pet-svg { animation: petPeekScan 1.4s ease-in-out; }
+        @keyframes petPeekScan { 0%{transform:rotate(0deg)} 30%{transform:rotate(-9deg) translateX(-3px)} 70%{transform:rotate(9deg) translateX(3px)} 100%{transform:rotate(0deg)} }
     </style>
 </head>
 
 <body>
+    <div id="scrollProgressBar" aria-hidden="true"></div>
     <!-- PERSISTENT DEEP SPACE 3D WEBGL FIELD -->
     <canvas id="bg-webgl" aria-hidden="true"></canvas>
 
@@ -2521,6 +2551,13 @@
                 <input id="pubSearch" class="search-input" type="text" placeholder="Search papers, venues, authors..."
                     oninput="renderPubs()">
             </div>
+            <div class="pill-group" id="pubFilterGroup" style="margin-bottom:1.15rem;" role="tablist" aria-label="Filter publications by domain">
+                <button type="button" class="pill-btn active" onclick="setPubFilter('all', this)">All (13)</button>
+                <button type="button" class="pill-btn" onclick="setPubFilter('NLP', this)">NLP</button>
+                <button type="button" class="pill-btn" onclick="setPubFilter('Medical AI', this)">Medical AI</button>
+                <button type="button" class="pill-btn" onclick="setPubFilter('Computer Vision', this)">Computer Vision</button>
+                <button type="button" class="pill-btn" onclick="setPubFilter('IoT & Embedded Systems', this)">IoT &amp; Embedded</button>
+            </div>
 
             <div id="pubGrid" class="pub-grid"></div>
         </section>
@@ -2808,12 +2845,34 @@
   </div>
   <canvas id="warpCanvas" aria-hidden="true"></canvas>
   <canvas id="matrixRainCanvas" aria-hidden="true"></canvas>
+  <!-- Project Architecture Quick-View Modal -->
+  <div id="projModal" class="pro-modal-backdrop" aria-hidden="true" onclick="if(event.target===this)closeProjModal()">
+    <div class="pro-modal-card" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+      <div class="pro-modal-head">
+        <span id="projModalCat" class="mini-tag" style="color:var(--accent);">PROJECT</span>
+        <button type="button" class="mob-nav-close" onclick="closeProjModal()" aria-label="Close project modal">&#10005;</button>
+      </div>
+      <h3 id="projModalTitle" style="font-family:'Space Grotesk',sans-serif; font-size:1.35rem; margin:0.65rem 0 0.5rem;"></h3>
+      <p id="projModalDesc" style="color:var(--ink-2); font-size:0.93rem; line-height:1.65; margin-bottom:1rem;"></p>
+      <div id="projModalTags" style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.25rem;"></div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <a id="projModalLink" class="btn-3d" href="#" target="_blank" rel="noopener">Open Repository &#8599;</a>
+        <button type="button" class="btn-outline" onclick="closeProjModal()">Close</button>
+      </div>
+    </div>
+  </div>
+  
+  <canvas id="warpCanvas" aria-hidden="true"></canvas>
+  <canvas id="matrixRainCanvas" aria-hidden="true"></canvas>
+
   <!-- Cyber-AI Screen Pet Robot -->
   <div id="screenPet" class="screen-pet" aria-label="Interactive AI Robot Companion">
     <div id="petMenu" class="pet-menu" role="menu" aria-label="AI Companion Quick Actions">
       <button type="button" class="pet-menu-btn" onclick="petMenuAction('theme')">🎨 Theme</button>
       <button type="button" class="pet-menu-btn" id="petChaseBtn" onclick="petMenuAction('chase')">🎯 Chase</button>
       <button type="button" class="pet-menu-btn" id="petSoundBtn" onclick="petMenuAction('sound')">🔇 Sound</button>
+      <button type="button" class="pet-menu-btn" id="petStyleBtn" onclick="petMenuAction('style')">🎭 Style</button>
+      <button type="button" class="pet-menu-btn" onclick="petMenuAction('dance')">💃 Dance</button>
     </div>
     <div id="petBubble" class="pet-bubble" role="status" aria-live="polite"></div>
     <div id="petBody" class="pet-body" title="Drag me, click, double-click, or right-click!">
@@ -2856,12 +2915,23 @@
           <circle class="pet-think-d1" cx="31" cy="32" r="2.2" fill="#38bdf8"/>
           <circle class="pet-think-d2" cx="40" cy="32" r="2.2" fill="#a855f7"/>
           <circle class="pet-think-d3" cx="49" cy="32" r="2.2" fill="#38bdf8"/>
-        </g>        <g id="petEyesShades" style="display:none;">
+        </g>
+        <g id="petEyesShades" style="display:none;">
           <rect x="24" y="27" width="14" height="9" rx="2.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
           <rect x="42" y="27" width="14" height="9" rx="2.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
           <line x1="38" y1="30" x2="42" y2="30" stroke="#38bdf8" stroke-width="1.8"/>
           <line x1="26" y1="30" x2="31" y2="30" stroke="#7ee8ff" stroke-width="1.2" opacity="0.8"/>
           <line x1="44" y1="30" x2="49" y2="30" stroke="#7ee8ff" stroke-width="1.2" opacity="0.8"/>
+        </g>
+        <g id="petEyesVisor" style="display:none;">
+          <rect x="24" y="29" width="32" height="6" rx="3" fill="url(#petGrad)"/>
+          <line x1="27" y1="32" x2="38" y2="32" stroke="#ffffff" stroke-width="1.4" opacity="0.85"/>
+        </g>
+        <g id="petEyesMonocle" style="display:none;">
+          <circle cx="32" cy="32" r="4" fill="#38bdf8"/>
+          <circle cx="48" cy="32" r="5.5" fill="none" stroke="#facc15" stroke-width="1.8"/>
+          <circle cx="48" cy="32" r="2.6" fill="#38bdf8"/>
+          <line x1="53.5" y1="34" x2="56" y2="41" stroke="#facc15" stroke-width="1.3" stroke-linecap="round"/>
         </g>
         <rect x="24" y="52" width="32" height="20" rx="8" fill="#0b1224" stroke="url(#petGrad)" stroke-width="2"/>
         <circle class="pet-core" cx="40" cy="62" r="4.5" fill="url(#petGrad)"/>
@@ -3432,10 +3502,18 @@
             });
         }
 
+        let pubFilter = "all";
+        function setPubFilter(domain, btn) {
+            pubFilter = domain;
+            document.querySelectorAll("#pubFilterGroup .pill-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            renderPubs();
+        }
         function renderPubs() {
             const q = (document.getElementById("pubSearch")?.value || "").trim().toLowerCase();
             const grid = document.getElementById("pubGrid");
             const filtered = PUBLICATIONS.filter(p => {
+                if (pubFilter !== "all" && p.domain !== pubFilter) return false;
                 if (!q) return true;
                 return [p.title, p.venueShort, p.venueFull, p.domain, ...p.authors, ...p.tags]
                     .join(" ").toLowerCase().includes(q);
@@ -4427,7 +4505,8 @@
   • download   : Download 2-page Resume as PDF
   • palette    : Cycle 3D scene palette
   • bit        : BIT-01 AI buddy guide & interactive controls
-  • warp       : Trigger 2.5s hyperspace starfield jump (Cobalt / Solar / Arctic)
+  • warp       : Trigger 2.5s hyperspace starfield jump
+  • dance      : Trigger BIT-01 Dance Party mode (4s) (Cobalt / Solar / Arctic)
   • goto <sec> : Jump to core | education | cube | papers | projects | contact
   • clear      : Clear terminal output`,
             whoami: () => `Abu Bakar Rakib — AI/ML Engineer & Researcher (Dhaka, Bangladesh)
@@ -4481,6 +4560,7 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
   • Stop Chase   : Press Esc, click BIT-01, or toggle Chase in menu
   • Smart Extras : Cursor-tracking eyes, natural blinking, scroll thruster flare,
                    15s idle sleep (z Z), and Paper/Project card tour-guide comments.`,
+            dance: () => { if (typeof window.triggerPetDance === "function") window.triggerPetDance(); return "BIT-01 Dance Party started! 💃🎶"; },
             warp: () => { if (typeof window.triggerWarp === "function") window.triggerWarp(); return "Engaging Warp Drive (2.5s)... 🚀"; },
             matrix: () => {
                 if (typeof window.triggerMatrixRain === "function") window.triggerMatrixRain();
@@ -4667,6 +4747,11 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
     var eyesStar = document.getElementById("petEyesStar");
     var eyesThink = document.getElementById("petEyesThink");
     var eyesShades = document.getElementById("petEyesShades");
+    var eyesVisor = document.getElementById("petEyesVisor");
+    var eyesMonocle = document.getElementById("petEyesMonocle");
+    var styleBtn = document.getElementById("petStyleBtn");
+    var petStyles = ["classic", "visor", "monocle"];
+    var petStyleIdx = Math.max(0, petStyles.indexOf(localStorage.getItem("bit01_style") || "classic"));
     var chaseBtn = document.getElementById("petChaseBtn");
     var soundBtn = document.getElementById("petSoundBtn");
     if (!pet || !body) return;
@@ -4708,9 +4793,10 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
     }
 
     function setEyeMood(mood, revertMs) {
-      var map = { normal: eyesNormal, happy: eyesHappy, sleep: eyesSleep, heart: eyesHeart, star: eyesStar, think: eyesThink, shades: eyesShades };
+      var map = { normal: eyesNormal, happy: eyesHappy, sleep: eyesSleep, heart: eyesHeart, star: eyesStar, think: eyesThink, shades: eyesShades, visor: eyesVisor, monocle: eyesMonocle };
       Object.keys(map).forEach(function(k) {
-        if (map[k]) map[k].style.display = k === mood ? "inline" : "none";
+        var activeKey = mood === "normal" ? (petStyles[petStyleIdx] === "classic" ? "normal" : petStyles[petStyleIdx]) : mood;
+        if (map[k]) map[k].style.display = k === activeKey ? "inline" : "none";
       });
       clearTimeout(moodTimer);
       if (revertMs) {
@@ -4803,6 +4889,8 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
       if (action === "theme" && typeof window.cyclePalette === "function") window.cyclePalette();
       else if (action === "chase") toggleChaseMode();
       else if (action === "sound") togglePetSound();
+      else if (action === "style") cyclePetStyle();
+      else if (action === "dance") window.triggerPetDance();
     };
     document.addEventListener("click", function(e) {
       if (menu && menu.classList.contains("open") && !e.target.closest("#screenPet")) menu.classList.remove("open");
@@ -5090,7 +5178,57 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
         window.triggerMatrixRain();
       }
     });
-    setTimeout(function() { showBubble("Helloo! 👋🤖", 2600); }, 600);
+    // 1. Visor Style / Persona Switcher
+    function cyclePetStyle() {
+      petStyleIdx = (petStyleIdx + 1) % petStyles.length;
+      localStorage.setItem("bit01_style", petStyles[petStyleIdx]);
+      setEyeMood("normal");
+      var labels = { classic: "Cyber Classic", visor: "Neon Visor", monocle: "Researcher" };
+      if (styleBtn) styleBtn.textContent = "🎭 " + labels[petStyles[petStyleIdx]];
+      showBubble("Style: " + labels[petStyles[petStyleIdx]] + " 🎭", 2400);
+    }
+    setEyeMood("normal");
+
+    // 2. Dance Party Mode (4s)
+    var danceTimer = null, danceSparkIv = null;
+    window.triggerPetDance = function() {
+      resetIdle();
+      body.classList.add("dance");
+      setEyeMood("star", 4000);
+      showBubble("Dance party mode! 💃🎶", 3600);
+      burstSparks(10);
+      clearInterval(danceSparkIv);
+      danceSparkIv = setInterval(function() {
+        burstSparks(6);
+        playChirp("flip");
+      }, 650);
+      clearTimeout(danceTimer);
+      danceTimer = setTimeout(function() {
+        clearInterval(danceSparkIv);
+        body.classList.remove("dance");
+      }, 4000);
+    };
+
+    // 3. Clipboard Copy Reaction (Ctrl+C anywhere)
+    document.addEventListener("copy", function() {
+      resetIdle();
+      setEyeMood("happy", 1400);
+      showBubble("Copied! 📋✨", 2200);
+    });
+
+    // 4. Curious Scan & Peek Idle Behavior
+    setInterval(function() {
+      if (isSleeping || dragging || chaseMode || body.classList.contains("dance")) return;
+      body.classList.add("peek");
+      setTimeout(function() { body.classList.remove("peek"); }, 1450);
+    }, 9500);
+
+    // 5. Returning Visitor Memory (localStorage)
+    var isReturning = !!localStorage.getItem("bit01_visited");
+    localStorage.setItem("bit01_visited", "1");
+    setTimeout(function() {
+      showBubble(isReturning ? "Welcome back! Good to see you 🤖✨" : "Helloo! 👋🤖", 2600);
+    }, 600);
     setTimeout(function() { showBubble("Hi! I'm BIT-01, Abu Bakar's AI buddy", 3400); }, 3500);
     resetIdle();
   })();
@@ -5318,6 +5456,68 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
         });
       }, { threshold: 0.45 });
       document.querySelectorAll(".sec-title, .kicker").forEach(function(el) { scObs.observe(el); });
+    }
+  })();
+    
+  /* ── READING PROGRESS BAR, PROJECT MODAL, QR MODAL & CLI TAB AUTOCOMPLETE ── */
+  (function() {
+    // 1. Top Reading Progress Bar
+    var bar = document.getElementById("scrollProgressBar");
+    if (bar) {
+      function updateBar() {
+        var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+        bar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", updateBar, { passive: true });
+      updateBar();
+    }
+
+    // 2. Project Architecture Quick-View Modal
+    var projModal = document.getElementById("projModal");
+    window.openProjModal = function(title) {
+      if (!projModal || typeof PROJECTS === "undefined") return;
+      var p = PROJECTS.find(function(item) { return item.title === title; });
+      if (!p) return;
+      document.getElementById("projModalTitle").textContent = p.title;
+      document.getElementById("projModalCat").textContent = (p.cats || []).join(" · ").toUpperCase() || "PROJECT";
+      document.getElementById("projModalDesc").textContent = p.desc;
+      document.getElementById("projModalTags").innerHTML = (p.tags || []).map(function(t) {
+        return '<span class="mini-tag">' + t + '</span>';
+      }).join("");
+      var lnk = document.getElementById("projModalLink");
+      if (lnk) lnk.href = p.url || "#";
+      projModal.classList.add("open");
+      projModal.setAttribute("aria-hidden", "false");
+    };
+    window.closeProjModal = function() {
+      if (!projModal) return;
+      projModal.classList.remove("open");
+      projModal.setAttribute("aria-hidden", "true");
+    };
+    document.addEventListener("click", function(e) {
+      var card = e.target.closest("#projGrid .cf-card");
+      if (!card || e.target.closest("a") || e.target.closest("button")) return;
+      var h3 = card.querySelector("h3");
+      if (h3) window.openProjModal(h3.textContent.trim());
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") { window.closeProjModal(); }
+    });
+
+    // 4. CLI Tab Autocomplete
+    var cliInp = document.getElementById("cliInput");
+    if (cliInp && typeof CLI_COMMANDS !== "undefined") {
+      cliInp.addEventListener("keydown", function(e) {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          var val = cliInp.value.trim().toLowerCase();
+          if (!val) return;
+          var match = Object.keys(CLI_COMMANDS).find(function(k) { return k.startsWith(val); });
+          if (match) cliInp.value = match;
+        }
+      });
     }
   })();
     </script>
