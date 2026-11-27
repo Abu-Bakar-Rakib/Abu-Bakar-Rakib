@@ -2134,6 +2134,36 @@
         .pet-menu-btn.active {
             background: rgba(56, 189, 248, 0.26); border-color: var(--accent, #38bdf8); color: var(--accent, #38bdf8);
         }
+    
+        /* ── SCI-FI HUD, SCAN-BEAM, BOOT & WARP ── */
+        .stage-3d-wrap::before { top: 6px; left: 2px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+        .stage-3d-wrap::after { bottom: 6px; right: 2px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+        .cli-window { position: relative; }
+        .cli-window::before { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+        .cli-window::after { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+        /* Holographic Card Scan-Beam on Hover */
+        .tilt-card { position: relative; overflow: hidden; }
+        .tilt-card::after {
+            content: ""; position: absolute; left: -20%; top: -120%; width: 140%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent, #38bdf8), var(--accent-2, #a855f7), transparent);
+            box-shadow: 0 0 14px var(--accent, #38bdf8); opacity: 0; pointer-events: none;
+        }
+        .tilt-card:hover::after {
+            animation: sciScanBeam 0.85s ease-out forwards;
+        }
+        @keyframes sciScanBeam {
+            0%   { top: -5%; opacity: 0; }
+            20%  { opacity: 0.75; }
+            100% { top: 108%; opacity: 0; }
+        }
+
+        /* Warp Canvas */
+        #warpCanvas {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: 1450; pointer-events: none; display: none;
+        }
+        #warpCanvas.active { display: block; }
     </style>
 </head>
 
@@ -2774,6 +2804,9 @@
       <div id="cmdResults" class="cmd-results" role="listbox"></div>
     </div>
   </div>
+    </div>
+  </div>
+  <canvas id="warpCanvas" aria-hidden="true"></canvas>
   <canvas id="matrixRainCanvas" aria-hidden="true"></canvas>
   <!-- Cyber-AI Screen Pet Robot -->
   <div id="screenPet" class="screen-pet" aria-label="Interactive AI Robot Companion">
@@ -3906,7 +3939,9 @@
             const projVec = new THREE.Vector3();
 
             let _threePaused = false;
-            let nnSurge = 0;
+            let nnSurge = 0, warpBoost = 0;
+            window._setWarpBoost = function(v) { warpBoost = v; };
+            vp.addEventListener("dblclick", () => { if (typeof window.triggerWarp === "function") window.triggerWarp(); });
             window.fireNeuralSignal = function() {
                 nnSurge = 1.0;
                 if (typeof window.petNeuralReact === "function") window.petNeuralReact();
@@ -3967,6 +4002,7 @@
 
                 // === REALISTIC NEURAL NET ANIMATION ===
                 if (nnSurge > 0.005) nnSurge *= 0.945; else nnSurge = 0;
+                if (warpBoost > 0.005) warpBoost *= 0.96; else warpBoost = 0;
                 if (coreShape === "neural") {
                     const segCount = nnLayerCurves.length;
 
@@ -4390,7 +4426,8 @@
   • cv         : Open 2-page Resume preview modal
   • download   : Download 2-page Resume as PDF
   • palette    : Cycle 3D scene palette
-  • bit        : BIT-01 AI buddy guide & interactive controls (Cobalt / Solar / Arctic)
+  • bit        : BIT-01 AI buddy guide & interactive controls
+  • warp       : Trigger 2.5s hyperspace starfield jump (Cobalt / Solar / Arctic)
   • goto <sec> : Jump to core | education | cube | papers | projects | contact
   • clear      : Clear terminal output`,
             whoami: () => `Abu Bakar Rakib — AI/ML Engineer & Researcher (Dhaka, Bangladesh)
@@ -4444,6 +4481,7 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
   • Stop Chase   : Press Esc, click BIT-01, or toggle Chase in menu
   • Smart Extras : Cursor-tracking eyes, natural blinking, scroll thruster flare,
                    15s idle sleep (z Z), and Paper/Project card tour-guide comments.`,
+            warp: () => { if (typeof window.triggerWarp === "function") window.triggerWarp(); return "Engaging Warp Drive (2.5s)... 🚀"; },
             matrix: () => {
                 if (typeof window.triggerMatrixRain === "function") window.triggerMatrixRain();
                 return "Initializing Neural Matrix Rain (4.5s)...";
@@ -5205,6 +5243,82 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
       }
     }
     step();
+  })();
+    
+  /* ── SCI-FI SUITE: TEXT SCRAMBLE, WARP DRIVE, CYBER-BOOT ── */
+  (function() {
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // 2. Warp-Speed Starfield Hyperjump
+    var warpCanvas = document.getElementById("warpCanvas"), warpTimer = null;
+    window.triggerWarp = function() {
+      if (typeof window._setWarpBoost === "function") window._setWarpBoost(1.0);
+      if (!warpCanvas || reduced) return;
+      warpCanvas.width = window.innerWidth;
+      warpCanvas.height = window.innerHeight;
+      warpCanvas.classList.add("active");
+      var ctx = warpCanvas.getContext("2d");
+      var cx = warpCanvas.width / 2, cy = warpCanvas.height / 2;
+      var stars = Array.from({ length: 130 }, function() {
+        var ang = Math.random() * Math.PI * 2;
+        return { ang: ang, r: 20 + Math.random() * 180, spd: 8 + Math.random() * 18 };
+      });
+      clearInterval(warpTimer);
+      var started = Date.now();
+      warpTimer = setInterval(function() {
+        ctx.clearRect(0, 0, warpCanvas.width, warpCanvas.height);
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          var x1 = cx + Math.cos(s.ang) * s.r;
+          var y1 = cy + Math.sin(s.ang) * s.r;
+          s.r += s.spd;
+          var x2 = cx + Math.cos(s.ang) * (s.r + s.spd * 2.2);
+          var y2 = cy + Math.sin(s.ang) * (s.r + s.spd * 2.2);
+          ctx.strokeStyle = i % 2 === 0 ? "rgba(56, 189, 248, 0.75)" : "rgba(168, 85, 247, 0.75)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          if (x1 < 0 || x1 > warpCanvas.width || y1 < 0 || y1 > warpCanvas.height) {
+            s.r = 10 + Math.random() * 50;
+          }
+        }
+        if (Date.now() - started > 2400) {
+          clearInterval(warpTimer);
+          warpCanvas.classList.remove("active");
+          ctx.clearRect(0, 0, warpCanvas.width, warpCanvas.height);
+        }
+      }, 24);
+    };
+
+    // 3. Sci-Fi Text Scramble / Cyber-Decode on Scroll
+    if (!reduced && "IntersectionObserver" in window) {
+      var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%*@";
+      function scrambleEl(el) {
+        var target = el.dataset.origText || el.textContent;
+        el.dataset.origText = target;
+        var frame = 0, total = 14;
+        var iv = setInterval(function() {
+          frame++;
+          var reveal = Math.floor((frame / total) * target.length);
+          var out = "";
+          for (var i = 0; i < target.length; i++) {
+            var ch = target[i];
+            if (ch === " " || i < reveal) out += ch;
+            else out += glyphs[Math.floor(Math.random() * glyphs.length)];
+          }
+          el.textContent = out;
+          if (frame >= total) { el.textContent = target; clearInterval(iv); }
+        }, 28);
+      }
+      var scObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !entry.target.dataset.decoded) {
+            entry.target.dataset.decoded = "1";
+            scrambleEl(entry.target);
+          }
+        });
+      }, { threshold: 0.45 });
+      document.querySelectorAll(".sec-title, .kicker").forEach(function(el) { scObs.observe(el); });
+    }
   })();
     </script>
 </body>
