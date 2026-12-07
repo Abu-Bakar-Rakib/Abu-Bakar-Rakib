@@ -34,6 +34,9 @@
 | Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification | COMPAS | Accepted |
 | An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset | STI | Accepted |
 | An Explainable Transformer Based Framework for Bangla Public Service Grievance Classification | ICISET | Accepted |
+| SeismoShield: A Solar-Powered Multi-Node IoT Architecture for Real-Time Earthquake Monitoring and Alerting | ICCIT | Accepted |
+| Beyond Accuracy: An Imbalance-Aware, Feature-Efficient, and Explainable Framework for Economic News Relevance Classification | ICCIT | Accepted |
+
 
 
 ---
