@@ -1,5 +1,5 @@
 
-name: Generate Snake Animation
+name: 🐍 Neon Contribution Snake
 
 on:
   schedule:
@@ -14,19 +14,20 @@ permissions:
 
 jobs:
   generate:
+    name: Generate Neon Snake
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
-      - name: Generate contribution snake
+      - name: Generate Light and Dark Animations
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: Abu-Bakar-Rakib
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=%234338CA&color_dots=%23EBEDF0,%23C6D6FF,%238DA2FB,%236574CD,%234338CA
+            dist/github-contribution-grid-snake-dark.svg?color_snake=%2322D3EE&color_dots=%23161B22,%23243B53,%232563EB,%237C3AED,%23C084FC
 
-      - name: Publish SVG files
+      - name: Deploy Animation
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
