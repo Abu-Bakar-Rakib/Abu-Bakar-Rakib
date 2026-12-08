@@ -1,5 +1,5 @@
 
-name: 🌌 Aurora Contribution Snake
+name: ⚡ Cyberpunk Contribution Snake
 
 on:
   schedule:
@@ -14,20 +14,20 @@ permissions:
 
 jobs:
   generate:
-    name: Generate Aurora Snake
+    name: Generate Cyberpunk Snake
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
-      - name: Generate Aurora Snake
+      - name: Generate Neon Snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: Abu-Bakar-Rakib
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=%230D9488&color_dots=%23EBF5F2,%23A7F3D0,%2334D399,%230D9488,%2306473B
-            dist/github-contribution-grid-snake-dark.svg?color_snake=%2367E8F9&color_dots=%23080D1A,%23064E3B,%230D9488,%232563EB,%23A78BFA
+            dist/github-contribution-grid-snake.svg?color_snake=%23D946EF&color_dots=%23F5EFFF,%23E9D5FF,%23C084FC,%23A855F7,%237C3AED
+            dist/github-contribution-grid-snake-dark.svg?color_snake=%2300E5FF&color_dots=%2316002D,%233B0764,%237C3AED,%23D946EF,%2300E5FF
 
-      - name: Deploy to Output Branch
+      - name: Deploy Cyberpunk Animation
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
