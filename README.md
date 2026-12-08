@@ -140,12 +140,16 @@ I'm always interested in discussing **ML/DL projects**, **Research collaboration
 
 ---
 
-## 🐍 Contribution Graph
+<div align="center">
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake.svg">
-    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake.svg">
-  </picture>
+# 🐍 Contribution Activity
+
+<p>
+  <img
+    src="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake-dark.svg"
+    alt="Neon Contribution Snake"
+    width="100%"
+  />
 </p>
+
+</div>
