@@ -1,5 +1,5 @@
 
-name: 🐍 Neon Contribution Snake
+name: 🌌 Aurora Contribution Snake
 
 on:
   schedule:
@@ -14,20 +14,20 @@ permissions:
 
 jobs:
   generate:
-    name: Generate Neon Snake
+    name: Generate Aurora Snake
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
-      - name: Generate Light and Dark Animations
+      - name: Generate Aurora Snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: Abu-Bakar-Rakib
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=%234338CA&color_dots=%23EBEDF0,%23C6D6FF,%238DA2FB,%236574CD,%234338CA
-            dist/github-contribution-grid-snake-dark.svg?color_snake=%2322D3EE&color_dots=%23161B22,%23243B53,%232563EB,%237C3AED,%23C084FC
+            dist/github-contribution-grid-snake.svg?color_snake=%230D9488&color_dots=%23EBF5F2,%23A7F3D0,%2334D399,%230D9488,%2306473B
+            dist/github-contribution-grid-snake-dark.svg?color_snake=%2367E8F9&color_dots=%23080D1A,%23064E3B,%230D9488,%232563EB,%23A78BFA
 
-      - name: Deploy Animation
+      - name: Deploy to Output Branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
