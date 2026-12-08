@@ -141,7 +141,12 @@ I'm always interested in discussing **ML/DL projects**, **Research collaboration
 ---
 
 
-<p align="center">
+
+<div align="center">
+
+<h2>⚡ CYBERPUNK CONTRIBUTION MATRIX ⚡</h2>
+
+<p>
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
@@ -150,9 +155,11 @@ I'm always interested in discussing **ML/DL projects**, **Research collaboration
       media="(prefers-color-scheme: light)"
       srcset="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake.svg">
     <img
-      alt="Aurora Contribution Snake"
-      src="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake.svg"
-      width="100%">
+      alt="Cyberpunk GitHub Contribution Snake"
+      width="100%"
+      src="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake.svg">
   </picture>
 </p>
+
+</div>
 
