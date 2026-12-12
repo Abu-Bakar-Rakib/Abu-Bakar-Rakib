@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Abu Bakar Rakib — AI/ML Engineer &amp; Researcher</title>
+    <meta name="description"
+        content="Portfolio of Abu Bakar Rakib, AI/ML engineer and researcher in Dhaka: explainable medical AI, Bengali NLP, RAG and agentic LLM systems, with 15 IEEE and ACM papers.">
+    <meta name="theme-color" content="#e60000">
+    <link rel="canonical" href="https://abu-bakar-rakib.github.io/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --r: #e60000;
+            --k: #0a0a0a;
+            --w: #fff;
+            --g: #f1f1f1;
+            --y: #ffe600;
+            --sh: 6px 6px 0 var(--k)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            background: var(--w);
+            color: var(--k);
+            font-family: 'Archivo', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased
+        }
+
+        body {
+            line-height: 1.5;
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: 0;
+            cursor: pointer
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--r);
+            outline-offset: 3px
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            line-height: .98;
+            letter-spacing: -.01em
+        }
+
+        .w {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 0 1.5rem
+        }
+
+        .up {
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: .03em
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--w);
+            border-bottom: 3px solid var(--k)
+        }
+
+        nav .w {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            height: 66px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-family: 'Archivo Black';
+            font-size: 1.2rem
+        }
+
+        .logo i {
+            font-style: normal;
+            background: var(--r);
+            color: #fff;
+            border: 3px solid var(--k);
+            padding: .1rem .5rem;
+            box-shadow: 3px 3px 0 var(--k)
+        }
+
+        nav .l {
+            display: flex;
+            gap: 1.4rem;
+            font-size: .88rem
+        }
+
+        nav .l a:hover {
+            color: var(--r)
+        }
+
+        .btn {
+            display: inline-block;
+            padding: .8rem 1.4rem;
+            border: 3px solid var(--k);
+            background: var(--r);
+            color: #fff;
+            box-shadow: 5px 5px 0 var(--k);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: .92rem;
+            letter-spacing: .03em;
+            transition: transform .12s, box-shadow .12s
+        }
+
+        .btn:hover {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0 var(--k)
+        }
+
+        .btn.w2 {
+            background: var(--w);
+            color: var(--k)
+        }
+
+        .btn.k {
+            background: var(--k);
+            color: #fff;
+            box-shadow: 5px 5px 0 var(--r)
+        }
+
+        .btn.sm {
+            padding: .5rem 1rem;
+            font-size: .8rem;
+            box-shadow: 3px 3px 0 var(--k)
+        }
+
+        .badge {
+            display: inline-flex;
+            gap: .4rem;
+            align-items: center;
+            padding: .35rem .9rem;
+            border: 3px solid var(--k);
+            background: var(--y);
+            font-weight: 700;
+            font-size: .8rem;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0 var(--k)
+        }
+
+        .hero {
+            padding: 3.5rem 0 4rem;
+            background: linear-gradient(var(--g) 0 0) bottom/100% 22% no-repeat
+        }
+
+        .hg {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 2.5rem;
+            align-items: center
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8.2vw, 7rem);
+            margin: 1.2rem 0 .8rem
+        }
+
+        .hero h1 mark {
+            background: var(--r);
+            color: #fff;
+            padding: 0 .15em;
+            display: inline-block;
+            transform: rotate(-1.5deg)
+        }
+
+        .role {
+            font-family: 'JetBrains Mono';
+            font-size: 1.1rem;
+            min-height: 1.8rem;
+            margin-bottom: 1rem
+        }
+
+        .role i {
+            font-style: normal;
+            color: var(--r)
+        }
+
+        .hero p.d {
+            max-width: 48ch;
+            font-size: 1.1rem;
+            margin-bottom: 1.6rem
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .9rem
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.6rem;
+            margin-top: 2rem;
+            font-weight: 700
+        }
+
+        .stats b {
+            font-family: 'Archivo Black';
+            font-size: 2.2rem;
+            display: block;
+            line-height: 1;
+            color: var(--r)
+        }
+
+        .box {
+            position: relative;
+            border: 3px solid var(--k);
+            box-shadow: 10px 10px 0 var(--r);
+            background: var(--w);
+            aspect-ratio: 1/1.02;
+            cursor: grab;
+            touch-action: none
+        }
+
+        .box canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .box span {
+            position: absolute;
+            left: .8rem;
+            bottom: .6rem;
+            font-family: 'JetBrains Mono';
+            font-size: .75rem;
+            background: var(--w);
+            padding: 0 .3rem
+        }
+
+        .tk {
+            background: var(--k);
+            color: #fff;
+            border-block: 3px solid var(--k);
+            display: flex;
+            overflow: hidden
+        }
+
+        .tk b {
+            flex: none;
+            background: var(--r);
+            padding: .9rem 1.4rem;
+            font-family: 'Archivo Black';
+            text-transform: uppercase;
+            border-right: 3px solid var(--k);
+            z-index: 1
+        }
+
+        .tk div {
+            white-space: nowrap;
+            animation: mq 40s linear infinite;
+            padding: .9rem 0
+        }
+
+        .tk span {
+            margin: 0 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: .95rem
+        }
+
+        .tk em {
+            font-style: normal;
+            color: var(--y)
+        }
+
+        @keyframes mq {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        section.s {
+            padding: 5rem 0;
+            border-bottom: 3px solid var(--k)
+        }
+
+        .sh {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.2rem;
+            margin-bottom: 2.2rem
+        }
+
+        .sh h2 {
+            font-size: clamp(2.2rem, 5.2vw, 4rem);
+            margin: .9rem 0 .5rem
+        }
+
+        .sh p {
+            max-width: 50ch;
+            font-size: 1.05rem
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.4rem
+        }
+
+        .g3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .g2 {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .g4 {
+            grid-template-columns: repeat(4, 1fr)
+        }
+
+        .cd {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.2rem;
+            padding: 1.4rem;
+            background: var(--w);
+            border: 3px solid var(--k);
+            box-shadow: var(--sh);
+            transition: transform .12s, box-shadow .12s
+        }
+
+        a.cd:hover,
+        .cd.h:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--k)
+        }
+
+        .cd h3 {
+            font-size: 1.2rem;
+            line-height: 1.12;
+            margin: .8rem 0 .4rem
+        }
+
+        .cd p {
+            font-size: .95rem
+        }
+
+        .n {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            background: var(--r);
+            color: #fff;
+            border: 3px solid var(--k);
+            font-family: 'Archivo Black';
+            font-size: 1.2rem;
+            box-shadow: 3px 3px 0 var(--k)
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem
+        }
+
+        .t {
+            padding: .2rem .6rem;
+            border: 2px solid var(--k);
+            font-size: .76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: var(--w)
+        }
+
+        .t.y {
+            background: var(--y)
+        }
+
+        .t.r {
+            background: var(--r);
+            color: #fff
+        }
+
+        .t.k {
+            background: var(--k);
+            color: #fff
+        }
+
+        .cat {
+            display: flex;
+            flex-direction: column;
+            gap: .2rem;
+            padding: 1.1rem 1.2rem;
+            text-align: left;
+            border: 3px solid var(--k);
+            background: var(--w);
+            box-shadow: 4px 4px 0 var(--k);
+            font-family: 'Archivo Black';
+            text-transform: uppercase;
+            font-size: 1.05rem;
+            transition: .12s
+        }
+
+        .cat small {
+            font-family: 'Archivo';
+            font-size: .8rem;
+            font-weight: 700;
+            color: #555
+        }
+
+        .cat:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--k)
+        }
+
+        .cat.on {
+            background: var(--r);
+            color: #fff
+        }
+
+        .cat.on small {
+            color: #fff
+        }
+
+        .fl {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 1.6rem 0
+        }
+
+        input[type=search] {
+            padding: .7rem 1rem;
+            border: 3px solid var(--k);
+            font: inherit;
+            font-weight: 600;
+            min-width: 250px;
+            background: var(--w);
+            box-shadow: 4px 4px 0 var(--k)
+        }
+
+        .pl {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem
+        }
+
+        .pl button {
+            padding: .45rem 1rem;
+            border: 3px solid var(--k);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: .8rem;
+            background: var(--w)
+        }
+
+        .pl button.on {
+            background: var(--k);
+            color: #fff
+        }
+
+        .term {
+            border: 3px solid var(--k);
+            box-shadow: 10px 10px 0 var(--r);
+            background: var(--k);
+            color: #e8e8e8;
+            font-family: 'JetBrains Mono', monospace
+        }
+
+        .th {
+            display: flex;
+            gap: .5rem;
+            align-items: center;
+            padding: .6rem 1rem;
+            background: var(--r);
+            border-bottom: 3px solid var(--k);
+            color: #fff;
+            font-size: .8rem
+        }
+
+        .th i {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #fff;
+            display: block
+        }
+
+        #out {
+            padding: 1rem 1.2rem;
+            height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-size: .84rem;
+            line-height: 1.6
+        }
+
+        #out .p {
+            color: var(--y)
+        }
+
+        #out .e {
+            color: #ff8a8a
+        }
+
+        .tf {
+            border-top: 2px solid #333;
+            padding: .8rem 1.2rem
+        }
+
+        .tf form {
+            display: flex;
+            gap: .6rem;
+            font-size: .9rem
+        }
+
+        .tf input {
+            flex: 1;
+            border: 0;
+            outline: 0;
+            background: none;
+            color: #fff;
+            font: inherit;
+            min-width: 0;
+            box-shadow: none;
+            padding: 0
+        }
+
+        .hn {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .45rem;
+            margin-top: .7rem
+        }
+
+        .hn button {
+            padding: .15rem .6rem;
+            border: 2px solid #555;
+            color: var(--y);
+            font-size: .75rem
+        }
+
+        .hn button:hover {
+            background: var(--y);
+            color: var(--k)
+        }
+
+        .cg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center
+        }
+
+        .stage {
+            height: 420px;
+            display: grid;
+            place-items: center;
+            perspective: 1200px;
+            cursor: grab;
+            touch-action: none
+        }
+
+        .cube {
+            width: 280px;
+            height: 280px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform .7s cubic-bezier(.2, .9, .3, 1)
+        }
+
+        .face {
+            position: absolute;
+            inset: 0;
+            padding: 1.2rem;
+            background: var(--w);
+            border: 3px solid var(--k);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between
+        }
+
+        .face:nth-child(odd) {
+            background: var(--y)
+        }
+
+        .face h3 {
+            font-size: 1.3rem
+        }
+
+        .sel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .9rem
+        }
+
+        .sel button {
+            text-align: left;
+            padding: .9rem 1rem;
+            border: 3px solid var(--k);
+            background: var(--w);
+            box-shadow: 4px 4px 0 var(--k);
+            font-weight: 700
+        }
+
+        .sel button.on {
+            background: var(--r);
+            color: #fff
+        }
+
+        .sel small {
+            display: block;
+            font-weight: 500;
+            font-size: .78rem;
+            opacity: .8
+        }
+
+        .big {
+            font-family: 'Archivo Black';
+            font-size: 2.6rem;
+            color: var(--r);
+            line-height: 1
+        }
+
+        .cta {
+            background: var(--r);
+            color: #fff;
+            padding: 5rem 0 2rem
+        }
+
+        .cta h2 {
+            font-size: clamp(3rem, 10vw, 8.5rem);
+            margin: 1rem 0
+        }
+
+        .mail {
+            font-family: 'Archivo Black';
+            font-size: clamp(1.1rem, 3vw, 2.2rem);
+            padding: 1rem 1.6rem;
+            background: var(--w);
+            color: var(--k);
+            border: 3px solid var(--k);
+            box-shadow: 8px 8px 0 var(--k);
+            word-break: break-all;
+            text-align: left;
+            transition: .12s
+        }
+
+        .mail:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0 var(--k)
+        }
+
+        .fg {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 3px solid var(--k);
+            background: none
+        }
+
+        .fg h4 {
+            font-family: 'Archivo Black';
+            text-transform: uppercase;
+            margin-bottom: .6rem
+        }
+
+        .fg a {
+            display: block;
+            padding: .15rem 0;
+            font-weight: 600
+        }
+
+        .fg a:hover {
+            text-decoration: underline
+        }
+
+        .cp {
+            margin-top: 2rem;
+            font-size: .85rem;
+            font-weight: 700;
+            text-transform: uppercase
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 1.2rem;
+            left: 50%;
+            transform: translate(-50%, 14px);
+            z-index: 40;
+            padding: .6rem 1.2rem;
+            background: var(--k);
+            color: #fff;
+            border: 3px solid var(--y);
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: .2s
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        @media(max-width:960px) {
+
+            .hg,
+            .cg {
+                grid-template-columns: 1fr
+            }
+
+            .g3,
+            .g4 {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .fg {
+                grid-template-columns: 1fr 1fr
+            }
+
+            nav .l {
+                display: none
+            }
+        }
+
+        @media(max-width:600px) {
+
+            .g3,
+            .g2,
+            .g4,
+            .sel,
+            .fg {
+                grid-template-columns: 1fr
+            }
+
+            .cube {
+                width: 230px;
+                height: 230px
+            }
+
+            .stage {
+                height: 330px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="w"><a class="logo" href="#top"><i>ABR</i>Abu Bakar Rakib</a>
+            <div class="l up"><a href="#built">About</a><a href="#papers">Papers</a><a href="#projects">Projects</a><a
+                    href="#terminal">Terminal</a><a href="#skills">Skills</a><a href="#education">Education</a></div>
+            <a class="btn sm" href="#contact">Hire me</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="top">
+        <div class="w hg">
+            <div>
+                <span class="badge">🔥 Open to AI/ML roles · Dhaka, BD</span>
+                <h1>Abu Bakar <mark>Rakib</mark></h1>
+                <div class="role"><span id="role"></span><i>|</i></div>
+                <p class="d">Stop shipping black boxes. I build deep learning models for medicine and Bengali language
+                    that show their reasoning, from the maths to a working system.</p>
+                <div class="row"><a class="btn" href="#papers">Read the papers</a><button class="btn w2" type="button"
+                        data-mail>Copy email</button><a class="btn k" href="https://github.com/Abu-Bakar-Rakib"
+                        target="_blank" rel="noopener">GitHub</a></div>
+                <div class="stats">
+                    <div><b id="sp">15</b>IEEE / ACM papers</div>
+                    <div><b id="sj">25</b>featured projects</div>
+                    <div><b>3.73</b>CGPA, BSc CSE</div>
+                </div>
+            </div>
+            <div class="box" id="box"><canvas id="nn"
+                    aria-label="Interactive 3D neural network. Drag to rotate, click to fire a signal."></canvas><span>drag
+                    to rotate · click to fire</span></div>
+        </div>
+    </header>
+
+    <div class="tk" aria-hidden="true"><b>Stack</b>
+        <div id="tk"></div>
+    </div>
+
+    <section class="s" id="built">
+        <div class="w">
+            <div class="sh">
+                <div><span class="badge">What I do</span>
+                    <h2>Built for real-world AI.</h2>
+                    <p>Models that clinicians and readers can inspect, not just trust.</p>
+                </div>
+            </div>
+            <div class="grid g3">
+                <article class="cd h">
+                    <div>
+                        <div class="n">1</div>
+                        <h3>Explainable medical AI</h3>
+                        <p>ECG arrhythmia, diabetic retinopathy, tuberculosis, bone fractures and low-dose CT, each with
+                            Grad-CAM or attribution maps.</p>
+                    </div>
+                    <div class="tags"><span class="t y">XAI</span><span class="t">Medical imaging</span></div>
+                </article>
+                <article class="cd h">
+                    <div>
+                        <div class="n">2</div>
+                        <h3>Low-resource Bengali NLP</h3>
+                        <p>Abstractive summarization, grievance classification, code-mixed sentiment and Banglish
+                            retrieval with Transformers.</p>
+                    </div>
+                    <div class="tags"><span class="t y">NLP</span><span class="t">Transformers</span></div>
+                </article>
+                <article class="cd h">
+                    <div>
+                        <div class="n">3</div>
+                        <h3>RAG and agentic LLMs</h3>
+                        <p>Local multilingual document Q&amp;A, hybrid search, and LoRA/QLoRA fine-tuned assistants.</p>
+                    </div>
+                    <div class="tags"><span class="t y">LLM</span><span class="t">RAG</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="s" id="papers" style="background:var(--g)">
+        <div class="w">
+            <div class="sh">
+                <div><span class="badge">⚡ Peer reviewed</span>
+                    <h2>Publications</h2>
+                    <p>Conference papers accepted by IEEE and ACM. Pick a topic to filter.</p>
+                </div>
+            </div>
+            <div class="grid g4" id="pcat"></div>
+            <div class="fl"><span class="up" id="pn"></span><input id="pq" type="search"
+                    placeholder="Search papers, venues" aria-label="Search papers"></div>
+            <div class="grid g2" id="pubs"></div>
+        </div>
+    </section>
+
+    <section class="s" id="projects">
+        <div class="w">
+            <div class="sh">
+                <div><span class="badge">Open source</span>
+                    <h2>Featured projects</h2>
+                    <p>Hands-on builds from GitHub.</p>
+                </div><a class="btn sm w2" href="https://github.com/Abu-Bakar-Rakib?tab=repositories" target="_blank"
+                    rel="noopener">All repos ↗</a>
+            </div>
+            <div class="fl" style="margin-top:0">
+                <div class="pl" id="jf"></div><input id="jq" type="search" placeholder="Filter by name or tool"
+                    aria-label="Search projects">
+            </div>
+            <div class="grid g3" id="projs"></div>
+        </div>
+    </section>
+
+    <section class="s" id="terminal" style="background:var(--g)">
+        <div class="w">
+            <div class="sh">
+                <div><span class="badge">Interactive</span>
+                    <h2>Ask my terminal.</h2>
+                </div>
+            </div>
+            <div class="term">
+                <div class="th"><i></i><i></i><i></i><span style="margin-left:.6rem">rakib@ai:~ (zsh)</span></div>
+                <div id="out"></div>
+                <div class="tf">
+                    <form id="cf"><span class="p" style="color:var(--y)">rakib@ai:~$</span><input id="ci"
+                            autocomplete="off" spellcheck="false" aria-label="Terminal command"></form>
+                    <div class="hn" id="hn"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="s" id="skills">
+        <div class="w">
+            <div class="sh">
+                <div><span class="badge">Toolkit</span>
+                    <h2>Skill cube.</h2>
+                    <p>Drag the cube, or pick a face.</p>
+                </div>
+            </div>
+            <div class="cg">
+                <div class="stage" id="stage">
+                    <div class="cube" id="cube"></div>
+                </div>
+                <div class="sel" id="sel"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="s" id="education" style="background:var(--g)">
+        <div class="w">
+            <div class="sh">
+                <div><span class="badge">Academics</span>
+                    <h2>Education.</h2>
+                </div>
+            </div>
+            <div class="grid g3" id="edu"></div>
+            <div class="sh" style="margin-top:4rem">
+                <div><span class="badge">Community</span>
+                    <h2>Activities.</h2>
+                </div>
+            </div>
+            <div class="grid g4" id="acts"></div>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="w">
+            <span class="badge">Limited availability</span>
+            <h2>Let's build.</h2>
+            <p style="font-size:1.15rem;max-width:52ch;margin-bottom:1.6rem">Open to AI/ML engineering roles, research
+                collaboration and RAG or LLM projects.</p>
+            <button class="mail" type="button" data-mail>rakibcdp@gmail.com</button>
+            <div class="fg">
+                <div>
+                    <div class="logo" style="margin-bottom:.6rem"><i>ABR</i>Abu Bakar Rakib</div>
+                    <p style="max-width:40ch">AI/ML engineer and researcher in Dhaka, Bangladesh. Explainable AI, NLP
+                        and agentic systems.</p>
+                </div>
+                <div>
+                    <h4>Sections</h4><a href="#papers">Papers</a><a href="#projects">Projects</a><a
+                        href="#skills">Skills</a><a href="#education">Education</a>
+                </div>
+                <div>
+                    <h4>Find me</h4><a href="https://github.com/Abu-Bakar-Rakib" target="_blank"
+                        rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en"
+                        target="_blank" rel="noopener">Google Scholar</a><a
+                        href="https://linkedin.com/in/abu-bakar-rakib-9182b9290" target="_blank"
+                        rel="noopener">LinkedIn</a><a href="https://codeforces.com/profile/AB_rakib" target="_blank"
+                        rel="noopener">Codeforces</a>
+                </div>
+            </div>
+            <p class="cp">© 2026 Abu Bakar Rakib. Dhaka, Bangladesh.</p>
+        </div>
+    </section>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const $ = s => document.querySelector(s), GH = "https://github.com/Abu-Bakar-Rakib/";
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200) }
+        document.querySelectorAll("[data-mail]").forEach(b => b.onclick = () => { const m = "rakibcdp@gmail.com"; (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(() => toast("Copied " + m), () => toast(m)) });
+
+        const PUBS = [
+            ["Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models", "QPAIN 2026", 2026, "IEEE", "NLP"],
+            ["Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc Interpretability", "QPAIN 2026", 2026, "IEEE", "NLP"],
+            ["Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict: A Comparative Study of Machine Learning and Transformer-Based Approaches", "ICECTE 2026", 2026, "IEEE", "NLP"],
+            ["An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability", "SPICSCON 2026", 2026, "IEEE", "Medical AI"],
+            ["OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction", "ICCA 2026", 2026, "ACM", "Medical AI"],
+            ["From Perception to Reconstruction: Type-Aware Semantic Color Priors for Color Vision Deficiency", "RAAICON 2026", 2026, "IEEE", "Vision"],
+            ["GAD-Net: An Interpretable Deep Learning Framework for Automated Diabetic Retinopathy Screening in Smart Healthcare", "RAAICON 2026", 2026, "IEEE", "Medical AI"],
+            ["ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification", "ICONEECT 2026", 2026, "IEEE", "Vision"],
+            ["Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification", "COMPAS 2026", 2026, "IEEE", "Medical AI"],
+            ["Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs", "BECITHCON 2026", 2026, "IEEE", "Medical AI"],
+            ["XSG-Ensemble: A Weighted Voting Ensemble Machine Learning Model for Enhanced Chronic Kidney Disease Prediction", "AI SCITIES 2025", 2025, "IEEE", "Medical AI"],
+            ["Beyond Accuracy: An Imbalance-Aware, Feature-Efficient, and Explainable Framework for Economic News Relevance Classification", "ICCIT 2026", 2026, "IEEE", "NLP"],
+            ["SeismoShield: A Solar-Powered Multi-Node IoT Architecture for Real-Time Earthquake Monitoring and Alerting", "ICCIT 2026", 2026, "IEEE", "IoT"],
+            ["An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset", "STI 2026", 2026, "IEEE", "Medical AI"],
+            ["An Explainable Transformer Based Framework for Bangla Public Service Grievance Classification", "ICISET 2026", 2026, "IEEE", "NLP"]
+        ].map(([t, v, y, p, d]) => ({ t, v, y, p, d }));
+        const PROJ = [
+            ["DocuMind", "DocuMind", "nlp web", "RAG engine to chat with your PDFs without invented answers.", "React · Supabase"],
+            ["FracAtlas-XAI", "-FracAtlas-XAI-Explainable-Bone-Fracture-Detection-Framework", "health cv", "Two-stage bone fracture detection with Grad-CAM localization.", "YOLO · Grad-CAM"],
+            ["BanglaSum", "BanglaSum-Abstractive-Text-Summarization-for-Low-Resource-Bangla", "nlp", "Abstractive Bengali news summarization with mT5.", "mT5 · BERTScore"],
+            ["Brain Tumor Ensemble", "Brain-Tumor-Weighted-Ensemble-XAI", "health cv", "Weighted ensemble with visual explanations for brain MRI.", "PyTorch · XAI"],
+            ["Russia–Ukraine Sentiment", "Russia-Ukraine-sentiment-analysis", "nlp", "BERT and RoBERTa against classic ML on conflict comments.", "BERT · RoBERTa"],
+            ["LlamaLink", "LlamaLink-", "nlp web", "Chat app running LLaMA 3.1 through the Groq API.", "Groq · Streamlit"],
+            ["Pothole YOLO Benchmark", "Pothole-detection-yolo-benchmark", "cv", "YOLOv8, v9 and v10 compared for road hazard detection.", "Ultralytics"],
+            ["Image Processing App", "ultimate-image-processing-app", "cv web", "Filtering, edges, segmentation and morphology in one app.", "OpenCV · Streamlit"],
+            ["Gesture-Caster-VFX", "Gesture-Caster-VFX", "cv", "Visual effects driven by hand gestures in real time.", "MediaPipe"],
+            ["Finger Counter", "Finger_Counter", "cv", "Low-latency finger counting on a plain webcam.", "MediaPipe"],
+            ["MemeCam", "MemeCam", "cv", "Matches your facial expression to a meme live.", "OpenCV"],
+            ["MNIST CNN", "mnist-digit-classifier-CNN", "cv", "Digit classifier with a drawing canvas.", "Keras"],
+            ["MemoryFlip", "MemoryFlip", "web", "Journal with timelines and geotagged memories.", "Next.js"],
+            ["CraveExpress", "CraveExpress", "web", "Food ordering and delivery platform.", "Django"],
+            ["Salary Prediction", "Salary-Prediction-using-Machine-learning-model", "ml", "Regression on compensation with cross-validated ensembles.", "Scikit-learn"],
+            ["Banglish RAG Assistant", "Banglish-RAG-Assistant", "nlp", "Local document Q&A in Bangla, English and Banglish.", "Ollama · ChromaDB"],
+            ["Lite-Search", "Search-Engine-NLP", "nlp web", "Hybrid e-commerce search with BM25, dense vectors and reranking.", "FastAPI"],
+            ["FocusTrack AI", "FocusTrack-AI", "health cv", "Private desktop assistant for posture and focus.", "Python · CV"],
+            ["Taka Scanner", "Taka-Scanner-Streamlit", "cv web", "Real-time Bangladeshi banknote recognition.", "PyTorch · ONNX"],
+            ["Air-Band CV", "Air-Band-CV", "cv", "Play piano, drums and guitar in mid-air.", "MediaPipe"],
+            ["Image-to-3D Viewer", "image-to-3D-view", "cv web", "One product photo to an interactive 3D model.", "Hunyuan3D"],
+            ["Neon Flappy Bird", "Neon-Flappy-Bird", "web", "Arcade game for desktop and mobile.", "React"],
+            ["DoodlePad", "DoodlePad-Digital-Canvas", "web", "Freehand drawing app on desktop and in the browser.", "TypeScript"],
+            ["Diamond Rush", "Diamond-Rush", "web", "Cave puzzle game with boulder physics.", "React"],
+            ["pet-exe", "pet-exe", "web", "A small virtual pet for your desktop.", "Python"]
+        ].map(([t, s, c, d, g]) => ({ t, u: GH + s, c: c.split(" "), d, g }));
+        const FACES = [["Core languages", ["Python", "C", "C++", "PHP", "MySQL", "TypeScript"]], ["ML & DL frameworks", ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "Hugging Face", "Ultralytics YOLO"]], ["Data & analytics", ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Power BI", "Statistics"]], ["AI specializations", ["NLP", "Computer vision", "Explainable AI", "RAG", "Medical imaging", "Ensembles"]], ["Tools & platforms", ["Streamlit", "Git / GitHub", "Colab", "Kaggle", "Groq API", "LaTeX"]], ["Currently learning", ["LLMs", "LoRA / QLoRA", "Agentic AI", "Vector databases"]]];
+        const EDU = [["2023 – 2026", "BSc, Computer Science & Engineering", "IUBAT, Dhaka", "3.73 / 4.00"], ["2021", "HSC, Science", "AL Amin Academy, Chandpur", "5.00 / 5.00"], ["2019", "SSC, Science", "AL Amin Academy, Chandpur", "5.00 / 5.00"]];
+        const ACT = [["Membership Coordinator", "IEEE Computer Society, IUBAT Branch", "Technical society"], ["Reviewer", "Unisia Journal, Universitas Islam Indonesia", "Peer review"], ["Executive Member", "BASIS Student Forum, IUBAT", "Industry forum"], ["General Member", "Rotaract Club, IUBAT", "Community service"]];
+
+        $("#sp").textContent = PUBS.length; $("#sj").textContent = PROJ.length;
+        $("#tk").innerHTML = [...FACES.flatMap(f => f[1]), ...FACES.flatMap(f => f[1])].map(x => `<span>${x}</span><em>•</em>`).join("");
+        $("#edu").innerHTML = EDU.map(e => `<article class="cd h"><div><span class="t y">${e[0]}</span><h3>${e[1]}</h3><p>${e[2]}</p></div><div class="big">${e[3]}</div></article>`).join("");
+        $("#acts").innerHTML = ACT.map(a => `<article class="cd h"><div><span class="t r">${a[2]}</span><h3>${a[0]}</h3><p>${a[1]}</p></div></article>`).join("");
+
+        /* papers: topic tiles act as filters */
+        const doms = [...new Set(PUBS.map(p => p.d))]; let pf = "all", jf = "all";
+        function cats() {
+            const all = [["all", "All papers", PUBS.length], ...doms.map(d => [d, d, PUBS.filter(p => p.d === d).length])];
+            $("#pcat").innerHTML = all.map(([k, l, n]) => `<button type="button" class="cat${k === pf ? " on" : ""}" data-k="${k}">${l}<small>${n} ${n === 1 ? "paper" : "papers"}</small></button>`).join("")
+        }
+        $("#pcat").onclick = e => { const b = e.target.closest("button"); if (!b) return; pf = b.dataset.k; cats(); rp() };
+        function rp() {
+            const q = $("#pq").value.trim().toLowerCase(), l = PUBS.filter(p => (pf === "all" || p.d === pf) && (!q || (p.t + p.v + p.d).toLowerCase().includes(q)));
+            $("#pn").textContent = l.length + " shown";
+            $("#pubs").innerHTML = l.length ? l.map(p => `<article class="cd h"><div><div class="tags"><span class="t r">${p.p} ${p.y}</span><span class="t y">${esc(p.d)}</span></div><h3>${esc(p.t)}</h3></div><div class="tags"><span class="t k">${esc(p.v)}</span><span class="t">Accepted</span></div></article>`).join("") : `<p class="cd">No papers match. Clear the search or pick another topic.</p>`
+        }
+        function rj() {
+            const q = $("#jq").value.trim().toLowerCase(), l = PROJ.filter(p => (jf === "all" || p.c.includes(jf)) && (!q || (p.t + p.d + p.g).toLowerCase().includes(q)));
+            $("#projs").innerHTML = l.length ? l.map(p => `<a class="cd" href="${p.u}" target="_blank" rel="noopener"><div><div class="tags">${p.c.map(c => `<span class="t y">${c}</span>`).join("")}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div><div class="tags"><span class="t k">▶ Open</span><span class="t">${esc(p.g)}</span></div></a>`).join("") : `<p class="cd">No projects match. Clear the filter to see all ${PROJ.length}.</p>`
+        }
+        const JF = [["all", "All"], ["nlp", "NLP & RAG"], ["health", "Healthcare"], ["cv", "Vision"], ["web", "Web"], ["ml", "ML"]];
+        $("#jf").innerHTML = JF.map(([k, l], i) => `<button type="button" data-k="${k}" class="${i ? "" : "on"}">${l}</button>`).join("");
+        $("#jf").onclick = e => { const b = e.target.closest("button"); if (!b) return;[...$("#jf").children].forEach(x => x.classList.toggle("on", x === b)); jf = b.dataset.k; rj() };
+        $("#pq").oninput = rp; $("#jq").oninput = rj; cats(); rp(); rj();
+
+        /* typewriter */
+        (() => {
+            const roles = ["AI / ML Engineer", "Deep Learning Researcher", "NLP & Transformer Specialist", "Explainable Medical AI"], el = $("#role"); let r = 0, c = 0, d = false;
+            if (matchMedia("(prefers-reduced-motion:reduce)").matches) { el.textContent = roles[0]; return }
+            (function t() { const w = roles[r]; el.textContent = w.slice(0, d ? --c : ++c); if (!d && c === w.length) { d = true; return setTimeout(t, 1500) } if (d && c === 0) { d = false; r = (r + 1) % roles.length; return setTimeout(t, 300) } setTimeout(t, d ? 35 : 65) })()
+        })();
+
+        /* skill cube */
+        (() => {
+            const cube = $("#cube"), ROT = [[0, 0], [0, -90], [0, -180], [0, 90], [-90, 0], [90, 0]], FT = ["rotateY(0)", "rotateY(90deg)", "rotateY(180deg)", "rotateY(-90deg)", "rotateX(90deg)", "rotateX(-90deg)"]; let rx = -14, ry = -22;
+            cube.innerHTML = FACES.map(f => `<div class="face"><h3>${f[0]}</h3><div class="tags">${f[1].map(t => `<span class="t">${t}</span>`).join("")}</div></div>`).join("");
+            const lay = () => [...cube.children].forEach((el, i) => el.style.transform = `${FT[i]} translateZ(${cube.offsetWidth / 2}px)`), set = () => cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+            $("#sel").innerHTML = FACES.map((f, i) => `<button type="button" data-i="${i}">${f[0]}<small>${f[1].slice(0, 3).join(", ")}</small></button>`).join("");
+            $("#sel").onclick = e => { const b = e.target.closest("button"); if (!b) return;[rx, ry] = ROT[+b.dataset.i]; cube.style.transition = "transform .7s cubic-bezier(.2,.9,.3,1)"; set();[...$("#sel").children].forEach(x => x.classList.toggle("on", x === b)) };
+            let dr = false, lx = 0, ly = 0; $("#stage").addEventListener("pointerdown", e => { dr = true; lx = e.clientX; ly = e.clientY; cube.style.transition = "none" });
+            addEventListener("pointermove", e => { if (!dr) return; ry += (e.clientX - lx) * .5; rx -= (e.clientY - ly) * .5; lx = e.clientX; ly = e.clientY; set() }); addEventListener("pointerup", () => dr = false);
+            lay(); set(); addEventListener("resize", lay)
+        })();
+
+        /* terminal */
+        (() => {
+            const out = $("#out"), inp = $("#ci"), hist = []; let hi = 0;
+            const C = {
+                help: () => "Commands: whoami, education, papers, projects, skills, activities, contact, goto <section>, clear",
+                whoami: () => "Abu Bakar Rakib — AI/ML engineer & researcher, Dhaka, Bangladesh.\nFocus: explainable medical AI, Bengali NLP, RAG and agentic LLMs.\n" + PUBS.length + " IEEE/ACM papers · " + PROJ.length + " featured projects.",
+                education: () => EDU.map(e => `${e[0]}  ${e[1]}\n          ${e[2]} · ${e[3]}`).join("\n"),
+                papers: () => PUBS.map((p, i) => `[${String(i + 1).padStart(2, "0")}] (${p.p} ${p.y} · ${p.v}) ${p.t}`).join("\n"),
+                projects: () => PROJ.map((p, i) => `${String(i + 1).padStart(2, "0")}. ${p.t} [${p.g}]`).join("\n"),
+                skills: () => FACES.map(f => `[${f[0]}] ${f[1].join(", ")}`).join("\n"),
+                activities: () => ACT.map(a => `${a[0]} — ${a[1]}`).join("\n"),
+                contact: () => "Email:    rakibcdp@gmail.com\nGitHub:   " + GH + "\nScholar:  https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en\nLinkedIn: https://linkedin.com/in/abu-bakar-rakib-9182b9290\nCodeforces: https://codeforces.com/profile/AB_rakib"
+            };
+            const ALIAS = { edu: "education" }, SEC = { about: "built", papers: "papers", projects: "projects", skills: "skills", education: "education", contact: "contact", terminal: "terminal" };
+            function add(cls, txt) { const d = document.createElement("div"); d.className = cls; d.textContent = txt; out.appendChild(d); out.scrollTop = out.scrollHeight }
+            function run(raw) {
+                const cmd = raw.trim(); if (!cmd) return; const k = cmd.toLowerCase(); if (k === "clear") { out.innerHTML = ""; return }
+                add("p", "rakib@ai:~$ " + cmd);
+                if (k.startsWith("goto ")) { const s = SEC[k.slice(5).trim()]; if (s) { add("", "Navigating to " + k.slice(5).trim() + "…"); document.getElementById(s).scrollIntoView({ behavior: "smooth" }) } else add("e", "Unknown section. Try: about, papers, projects, skills, education, contact."); return }
+                const f = C[ALIAS[k] || k]; f ? add("", f()) : add("e", "command not found: " + cmd + ". Type 'help'.")
+            }
+            $("#cf").onsubmit = e => { e.preventDefault(); const v = inp.value; if (!v.trim()) return; hist.push(v); hi = hist.length; inp.value = ""; run(v) };
+            inp.onkeydown = e => { if (e.key === "ArrowUp" && hi > 0) { e.preventDefault(); inp.value = hist[--hi] } else if (e.key === "ArrowDown") { e.preventDefault(); inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, "") } else if (e.key === "Tab") { e.preventDefault(); const m = Object.keys(C).find(x => x.startsWith(inp.value.trim().toLowerCase())); if (m && inp.value.trim()) inp.value = m } };
+            $("#hn").innerHTML = ["help", "whoami", "education", "papers", "projects", "skills", "contact", "clear"].map(c => `<button type="button">${c}</button>`).join("");
+            $("#hn").onclick = e => { const b = e.target.closest("button"); if (b) run(b.textContent) };
+            add("", "Abu Bakar Rakib — interactive CLI. Type 'help' or tap a command below.")
+        })();
+
+        /* 3D neural network */
+        (() => {
+            if (typeof THREE === "undefined") return;
+            const box = $("#box"), cv = $("#nn"), R = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+            R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+            const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 500); cam.position.set(0, 6, 118);
+            const G = new THREE.Group(); S.add(G);
+            const SZ = [4, 6, 7, 6, 3], L = [], blk = new THREE.MeshBasicMaterial({ color: 0x0a0a0a }), red = new THREE.MeshBasicMaterial({ color: 0xe60000 }), sg = new THREE.SphereGeometry(2.3, 20, 20);
+            SZ.forEach((n, l) => { const x = (l - 2) * 25, rad = 6 + n * 1.5, P = []; for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2 + l * .4, p = new THREE.Vector3(x, Math.cos(a) * rad, Math.sin(a) * rad), m = new THREE.Mesh(sg, l === SZ.length - 1 ? red : blk); m.position.copy(p); G.add(m); P.push({ p, m }) } L.push(P) });
+            const E = [], v = []; for (let l = 0; l < L.length - 1; l++)L[l].forEach(a => L[l + 1].forEach(b => { E.push([a.p, b.p]); v.push(a.p.x, a.p.y, a.p.z, b.p.x, b.p.y, b.p.z) }));
+            const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
+            G.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x0a0a0a, transparent: true, opacity: .3 })));
+            const pg = new THREE.SphereGeometry(1.1, 10, 10), py = new THREE.MeshBasicMaterial({ color: 0xe60000 }), PU = [];
+            for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(pg, py); G.add(m); PU.push({ m, e: E[(i * 5) % E.length], t: i / 34, s: .3 + (i % 5) * .05 }) }
+            let dr = false, lx = 0, vy = 0, vx = 0, sur = 0, dn = null;
+            box.addEventListener("pointerdown", e => { dr = true; lx = e.clientX; ly = e.clientY; dn = [e.clientX, e.clientY] }); var ly = 0;
+            addEventListener("pointermove", e => { if (!dr) return; vy = (e.clientX - lx) * .005; vx = (e.clientY - ly) * .004; lx = e.clientX; ly = e.clientY; G.rotation.y += vy; G.rotation.x += vx });
+            addEventListener("pointerup", e => { if (dr && dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 6) sur = 1; dr = false });
+            function size() { const w = box.clientWidth, h = box.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
+            addEventListener("resize", size); size();
+            const still = matchMedia("(prefers-reduced-motion:reduce)").matches, clk = new THREE.Clock(); let on = true;
+            new IntersectionObserver(e => on = e[0].isIntersecting).observe(box);
+            (function loop() {
+                requestAnimationFrame(loop); if (!on || document.hidden) return;
+                const t = still ? 0 : clk.getElapsedTime(); sur *= .95;
+                if (!dr) { G.rotation.y += (still ? 0 : .004) + vy; vy *= .93; vx *= .93; G.rotation.x += (.12 - G.rotation.x) * .03 }
+                L.forEach((P, l) => P.forEach((n, j) => n.m.scale.setScalar(1 + Math.max(0, Math.sin(t * 1.8 - l * .65 - j * .4)) * .3 + sur * .3)));
+                PU.forEach(p => { p.t = (p.t + .004 * p.s * (1 + sur * 5)) % 1; p.m.position.lerpVectors(p.e[0], p.e[1], p.t); p.m.scale.setScalar(.6 + Math.sin(p.t * Math.PI) * 1.1 + sur) });
+                R.render(S, cam)
+            })();
+        })();
+    </script>
+</body>
+
+</html>
