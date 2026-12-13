@@ -1,173 +1,198 @@
 <!-- ============================================================
   Abu Bakar Rakib — GitHub Profile
-  Design v4: Cyberpunk / Neon AI Lab
+  Design v5: Aurora SaaS / Landing Page Style
 ============================================================= -->
 
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&height=260&color=0:000000,55:001a12,100:003322&text=%3E_%20ABU%20BAKAR%20RAKIB&fontSize=46&fontColor=00ff9d&fontAlignY=42&desc=AI%20ENGINEER%20%2F%2F%20RESEARCHER%20%2F%2F%20LLM%20BUILDER&descSize=20&descAlignY=62&animation=twinkling" alt="Cyberpunk Header" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=soft&height=300&color=0:667eea,35:764ba2,65:f093fb,100:4facfe&text=Abu%20Bakar%20Rakib&fontSize=54&fontColor=ffffff&fontAlignY=40&desc=Building%20Intelligent%20Systems%20for%20Real%20People&descSize=22&descAlignY=60&animation=fadeIn" alt="Aurora Header" />
 
-<img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=22&duration=2200&pause=800&color=00FF9D&center=true&vCenter=true&width=900&lines=%24+whoami+%E2%86%92+AI%2FML+Engineer+from+Bangladesh;%24+load+modules+%E2%86%92+LLM+%C2%B7+RAG+%C2%B7+Agents+%C2%B7+NLP+%C2%B7+CV;%24+research.status+%E2%86%92+15+IEEE%2FACM+papers+accepted;%24+system.ready+%E2%86%92+building+AI+in+Bangla%2C+English+%26+Banglish" alt="Terminal Typing" />
+### AI/ML Engineer &nbsp;·&nbsp; Researcher &nbsp;·&nbsp; LLM Builder &nbsp;·&nbsp; Dhaka, Bangladesh 🇧🇩
 
-<br />
-
-<img src="https://img.shields.io/badge/STATUS-ONLINE-00ff9d?style=for-the-badge&labelColor=000000" />
-<img src="https://img.shields.io/badge/LOCATION-DHAKA%2C%20BD-00d4ff?style=for-the-badge&labelColor=000000" />
-<img src="https://img.shields.io/badge/PAPERS-15%20IEEE%2FACM-ff2e88?style=for-the-badge&labelColor=000000" />
-<img src="https://komarev.com/ghpvc/?username=Abu-Bakar-Rakib&label=VISITORS&color=00ff9d&style=for-the-badge" />
-
-<br /><br />
-
-<a href="https://www.linkedin.com/in/abu-bakar-rakib-9182b9290/"><img src="https://img.shields.io/badge/%3E%20LINKEDIN-000000?style=for-the-badge&logo=linkedin&logoColor=00d4ff" /></a>
-<a href="https://scholar.google.com/citations?hl=en&user=wB_T6PMAAAAJ"><img src="https://img.shields.io/badge/%3E%20SCHOLAR-000000?style=for-the-badge&logo=googlescholar&logoColor=00ff9d" /></a>
-<a href="https://abu-bakar-rakib.github.io/Abu-Bakar-Rakib/"><img src="https://img.shields.io/badge/%3E%20PORTFOLIO-000000?style=for-the-badge&logo=githubpages&logoColor=ff2e88" /></a>
-<a href="mailto:rakibcdp@gmail.com"><img src="https://img.shields.io/badge/%3E%20EMAIL-000000?style=for-the-badge&logo=gmail&logoColor=ffcc00" /></a>
+<p>
+  <a href="https://www.linkedin.com/in/abu-bakar-rakib-9182b9290/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+  <a href="https://abu-bakar-rakib.github.io/Abu-Bakar-Rakib/"><img src="https://img.shields.io/badge/Portfolio-Visit-764ba2?style=for-the-badge&logo=githubpages&logoColor=white" /></a>
+  <a href="https://scholar.google.com/citations?hl=en&user=wB_T6PMAAAAJ"><img src="https://img.shields.io/badge/Scholar-Papers-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white" /></a>
+  <a href="mailto:rakibcdp@gmail.com"><img src="https://img.shields.io/badge/Email-rakibcdp@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+</p>
 
 </div>
 
 ---
 
-```bash
-$ cat /rakib/identity.txt
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  NAME       : Abu Bakar Rakib
-  BASE       : IUBAT, Dhaka, Bangladesh
-  CLASS      : AI/ML Engineer — in preparation
-  CORE       : LLM · RAG · AI Agents · NLP · Computer Vision
-  RESEARCH   : 15 IEEE/ACM publications
-  LANGUAGES  : Bangla · English · Banglish
-  CONTACT    : rakibcdp@gmail.com
-  MOTTO      : Adaptability · Inquisitive Mind · Knowledge Seeker
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
+<div align="center">
+
+| 📄 Research Papers | 💻 GitHub Repositories | 🤖 ML Systems Built | 🎓 University |
+|:---:|:---:|:---:|:---:|
+| **15** | **55+** | **25+** | **IUBAT** |
+| IEEE / ACM Accepted | Public Projects | End-to-End Systems | CSE, Dhaka |
+
+</div>
 
 ---
 
-## ⚡ SYSTEM MODULES
+## 👋 Hello World
+
+I'm **Abu Bakar Rakib**, a CSE undergraduate at **IUBAT** preparing for an **AI Engineer** role.
+
+My work sits at the intersection of **research and product** — I publish papers, and I also ship working systems: RAG assistants, AI agents, search engines, disaster-response tools, and medical AI.
+
+> I build AI that works in **Bangla, English, and Banglish** — because real users in Bangladesh don't speak only English.
+
+**Currently:** 🌱 AI Engineer preparation &nbsp;·&nbsp; 🤖 LLM/RAG & Agents &nbsp;·&nbsp; 🔬 NLP & Explainable AI &nbsp;·&nbsp; 💬 Ask me about **ML/DL, Python, LLM, Harness, Agents, MySQL**
+
+---
+
+## 💡 What I Bring
 
 <table>
 <tr>
-<td align="center" width="20%"><h3>🤖</h3><b>LLM_CORE</b><br /><sub>RAG pipelines<br />Document QA<br />Vector search</sub></td>
-<td align="center" width="20%"><h3>🧠</h3><b>AGENT_SYS</b><br /><sub>Tool calling<br />Workflows<br />Automation</sub></td>
-<td align="center" width="20%"><h3>🗣️</h3><b>NLP_UNIT</b><br /><sub>Bangla / Banglish<br />Transformers<br />Classification</sub></td>
-<td align="center" width="20%"><h3>👁️</h3><b>VISION_X</b><br /><sub>Medical imaging<br />CNN + ViT<br />Explainable AI</sub></td>
-<td align="center" width="20%"><h3>🔬</h3><b>RESEARCH</b><br /><sub>IEEE / ACM<br />Experiments<br />Ablation</sub></td>
+<td width="33%" valign="top">
+
+### 🤖 Product AI
+LLM chatbots, RAG document QA, AI agents with tool calling, evaluation gates before deployment.
+
+`LangChain` `ChromaDB` `FastAPI` `Gemma`
+
+</td>
+<td width="33%" valign="top">
+
+### 🗣️ Language AI
+Bangla / Banglish / English NLP — typo correction, price parsing, sentiment, grievance classification.
+
+`Transformers` `Hugging Face` `NLP`
+
+</td>
+<td width="33%" valign="top">
+
+### 👁️ Vision & Medical AI
+ECG, CT, TB, diabetic retinopathy, fracture detection — with explainability, not black-box only.
+
+`PyTorch` `ViT` `EfficientNet` `XAI`
+
+</td>
 </tr>
 </table>
 
 ---
 
-## 🛠️ WEAPON SYSTEM — TECH STACK
+## 🧰 Toolbox
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,sklearn,opencv,fastapi,django,flask,react,ts,nodejs,mysql,postgres,redis,docker,git,github&perline=17&theme=dark" alt="Tech Stack" />
+<img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,sklearn,opencv,fastapi,django,flask,react,ts,nodejs,tailwind,mysql,postgres,redis,supabase,docker,git,github,vscode&perline=10" alt="Toolbox" />
 
 <br /><br />
 
-<img src="https://img.shields.io/badge/LangChain-000000?style=flat-square&logo=langchain&logoColor=00ff9d" />
-<img src="https://img.shields.io/badge/HuggingFace-000000?style=flat-square&logo=huggingface&logoColor=ffcc00" />
-<img src="https://img.shields.io/badge/ChromaDB-000000?style=flat-square&logoColor=ff2e88" />
-<img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=ffffff" />
-<img src="https://img.shields.io/badge/Harness_CI%2FCD-000000?style=flat-square&logo=harness&logoColor=00d4ff" />
-<img src="https://img.shields.io/badge/Kaggle-000000?style=flat-square&logo=kaggle&logoColor=20beff" />
-<img src="https://img.shields.io/badge/Colab-000000?style=flat-square&logo=googlecolab&logoColor=f9ab00" />
+<img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=langchain&logoColor=white" />
+<img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat&logo=huggingface&logoColor=black" />
+<img src="https://img.shields.io/badge/ChromaDB-FF6F00?style=flat" />
+<img src="https://img.shields.io/badge/Ollama-000000?style=flat&logo=ollama&logoColor=white" />
+<img src="https://img.shields.io/badge/Harness%20CI%2FCD-00ADE4?style=flat&logo=harness&logoColor=white" />
+<img src="https://img.shields.io/badge/Kaggle-20BEFF?style=flat&logo=kaggle&logoColor=white" />
+<img src="https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat&logo=googlecolab&logoColor=black" />
+<img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black" />
 
 </div>
 
+---
+
+## 🌟 Featured Work
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🐛 [Bug Reproducer](https://github.com/Abu-Bakar-Rakib/bug-reproducer)
+Paste a GitHub issue → generates and runs a failing test to prove if the bug is real.
+
+`FastAPI` `Pytest` `Gemini` `AI Agents`
+
+</td>
+<td width="50%" valign="top">
+
+### 🌊 [FloodLens](https://github.com/Abu-Bakar-Rakib/Flood_Lens)
+Bangla disaster-response RAG with a live map of food, boat, medicine, and shelter needs.
+
+`RAG` `Leaflet` `Open-Meteo` `Social Good`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🔍 [Search-Engine-NLP](https://github.com/Abu-Bakar-Rakib/Search-Engine-NLP)
+Multilingual search — typo correction, price parsing, Bangla / Banglish / English.
+
+`NLP` `Transformers` `Search`
+
+</td>
+<td width="50%" valign="top">
+
+### 💬 Banglish-RAG-Assistant
+RAG assistant answering in Bangla, English, and Banglish.
+
+`LangChain` `ChromaDB` `Gemma` `RAG`
+
+</td>
+</tr>
+</table>
+
+<sub>Also: <b>LlamaLink</b> — LLM app with open-source models &nbsp;·&nbsp; <b>NailDCMNet</b> — medical image diagnosis with deep learning</sub>
+
+---
+
+## 🏆 Research Highlights
+
+**15 accepted papers** — ICECTE · QPAIN · ICCA (ACM) · SPICSCON · BECITHCON · RAAICON · ICONEECT · COMPAS · STI · ICISET · ICCIT
+
 <details>
-<summary><b>⚙️ Full stack list</b></summary>
+<summary><b>📚 All 15 publications</b></summary>
 
 <br />
 
-| Sector | Loadout |
-|---|---|
-| Languages | Python · C · C++ · C# · PHP · TypeScript |
-| AI / ML | PyTorch · TensorFlow · LangChain · Hugging Face · Scikit-Learn · OpenCV · YOLO |
-| Backend | FastAPI · Django · Flask · ASP.NET · Node.js |
-| Frontend | React · Vite · Tailwind CSS · Streamlit · Gradio |
-| Databases | MySQL · PostgreSQL · ChromaDB · Redis · Supabase |
-| Tools | Docker · Harness · Kaggle · Colab · Ollama · Unsloth · Overleaf |
+1. [Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict](https://ieeexplore.ieee.org/abstract/document/11429242) — **ICECTE**
+2. [Transformer-Based Sentence Reconstruction from Jumbled Words](https://ieeexplore.ieee.org/abstract/document/11545863) — **QPAIN**
+3. [Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews](https://ieeexplore.ieee.org/abstract/document/11545946) — **QPAIN**
+4. XSG-Ensemble: Chronic Kidney Disease Prediction — **AI-Scities**
+5. OBAIS-Mamba: Low-Dose CT Reconstruction — **ICCA (ACM)**
+6. CNN-Transformer Hybrid for ECG Arrhythmia Classification — **SPICSCON**
+7. EfficientNet-B3 for Tuberculosis Screening — **BECITHCON**
+8. Semantic Color Priors for Color Vision Deficiency — **RAAICON**
+9. GAD-Net: Diabetic Retinopathy Screening — **RAAICON**
+10. ViT Hybrid Network for Jute Leaf Disease Classification — **ICONEECT**
+11. Multimodal Fusion of ECG Signals and Clinical Narratives — **COMPAS**
+12. Bone Region Classification and Fracture Detection — **STI**
+13. Bangla Public Service Grievance Classification — **ICISET**
+14. SeismoShield: IoT Earthquake Monitoring — **ICCIT**
+15. Economic News Relevance Classification — **ICCIT**
 
 </details>
 
 ---
 
-## 🚀 DEPLOYED UNITS — FEATURED PROJECTS
+## 📊 GitHub in Numbers
 
 <div align="center">
 
-<a href="https://github.com/Abu-Bakar-Rakib/bug-reproducer">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Abu-Bakar-Rakib&repo=bug-reproducer&theme=chartreuse-dark&hide_border=true&show_owner=true" alt="Bug Reproducer" />
-</a>
-<a href="https://github.com/Abu-Bakar-Rakib/Flood_Lens">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Abu-Bakar-Rakib&repo=Flood_Lens&theme=chartreuse-dark&hide_border=true&show_owner=true" alt="FloodLens" />
-</a>
-<a href="https://github.com/Abu-Bakar-Rakib/Search-Engine-NLP">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Abu-Bakar-Rakib&repo=Search-Engine-NLP&theme=chartreuse-dark&hide_border=true&show_owner=true" alt="Search-Engine-NLP" />
-</a>
+<img height="175" src="https://github-readme-stats.vercel.app/api?username=Abu-Bakar-Rakib&show_icons=true&theme=radical&hide_border=true&count_private=true" alt="Stats" />
+<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Abu-Bakar-Rakib&layout=compact&theme=radical&hide_border=true&langs_count=8" alt="Languages" />
 
-</div>
+<img src="https://streak-stats.demolab.com/?user=Abu-Bakar-Rakib&theme=radical&hide_border=true" alt="Streak" />
 
-```text
-> Banglish-RAG-Assistant  :: RAG in Bangla / English / Banglish
-> LlamaLink               :: LLM app with open-source models
-> NailDCMNet              :: Deep learning for medical diagnosis
-```
-
----
-
-## 🏆 RESEARCH LOG — 15 PAPERS
-
-<details>
-<summary><b>📡 Open research log [15 accepted]</b></summary>
-
-<br />
-
-| Title | Venue |
-|---|---|
-| [Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict](https://ieeexplore.ieee.org/abstract/document/11429242) | ICECTE |
-| [Transformer-Based Sentence Reconstruction from Jumbled Words](https://ieeexplore.ieee.org/abstract/document/11545863) | QPAIN |
-| [Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews](https://ieeexplore.ieee.org/abstract/document/11545946) | QPAIN |
-| XSG-Ensemble: Chronic Kidney Disease Prediction | AI-Scities |
-| OBAIS-Mamba: Low-Dose CT Reconstruction | ICCA (ACM) |
-| CNN-Transformer Hybrid for ECG Arrhythmia Classification | SPICSCON |
-| EfficientNet-B3 for Tuberculosis Screening | BECITHCON |
-| Semantic Color Priors for Color Vision Deficiency | RAAICON |
-| GAD-Net: Diabetic Retinopathy Screening | RAAICON |
-| ViT Hybrid Network for Jute Leaf Disease Classification | ICONEECT |
-| Multimodal Fusion of ECG Signals and Clinical Narratives | COMPAS |
-| Bone Region Classification and Fracture Detection | STI |
-| Bangla Public Service Grievance Classification | ICISET |
-| SeismoShield: IoT Earthquake Monitoring | ICCIT |
-| Economic News Relevance Classification | ICCIT |
-
-</details>
-
----
-
-## 📊 TELEMETRY
-
-<div align="center">
-
-<img height="175" src="https://github-readme-stats.vercel.app/api?username=Abu-Bakar-Rakib&show_icons=true&theme=chartreuse-dark&hide_border=true&count_private=true" alt="Stats" />
-<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Abu-Bakar-Rakib&layout=compact&theme=chartreuse-dark&hide_border=true" alt="Languages" />
-
-<img src="https://streak-stats.demolab.com/?user=Abu-Bakar-Rakib&theme=dark&hide_border=true&ring=00ff9d&fire=ff2e88&currStreakLabel=00ff9d" alt="Streak" />
-
-<img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=Abu-Bakar-Rakib&theme=react-dark&hide_border=true&area=true&custom_title=SYSTEM%20ACTIVITY" alt="Activity" />
+<img src="https://github-profile-trophy.vercel.app/?username=Abu-Bakar-Rakib&theme=radical&no-frame=true&no-bg=true&column=7" alt="Trophies" />
 
 </div>
 
 ---
 
-## 🐍 CONTRIBUTION MATRIX
+## 🐍 Contribution Journey
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake.svg" />
-    <img alt="Snake" width="100%" src="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake.svg" />
+    <img alt="Contribution Snake" width="100%" src="https://raw.githubusercontent.com/Abu-Bakar-Rakib/Abu-Bakar-Rakib/output/github-contribution-grid-snake.svg" />
   </picture>
 </div>
 
@@ -175,18 +200,23 @@ $ cat /rakib/identity.txt
 
 <div align="center">
 
-```bash
-$ ./connect --with rakib
-> Open to: ML/DL projects · Research collaboration · LLM applications · AI Engineer roles
-```
+### 🤝 Let's Collaborate
 
-<a href="https://www.linkedin.com/in/abu-bakar-rakib-9182b9290/"><img src="https://img.shields.io/badge/INITIATE%20CONNECTION-00ff9d?style=for-the-badge&labelColor=000000" /></a>
-<a href="mailto:rakibcdp@gmail.com"><img src="https://img.shields.io/badge/SEND%20SIGNAL-ff2e88?style=for-the-badge&labelColor=000000" /></a>
+Interested in **ML/DL projects**, **research collaboration**, **LLM applications**, or **AI Engineer opportunities**?
 
-<br /><br />
+**[LinkedIn](https://www.linkedin.com/in/abu-bakar-rakib-9182b9290/)** &nbsp;·&nbsp;
+**[Portfolio](https://abu-bakar-rakib.github.io/Abu-Bakar-Rakib/)** &nbsp;·&nbsp;
+**[Google Scholar](https://scholar.google.com/citations?hl=en&user=wB_T6PMAAAAJ)** &nbsp;·&nbsp;
+**[Facebook](https://fb.com/ab.rakib)** &nbsp;·&nbsp;
+**[Codeforces](https://codeforces.com/profile/ab_rakib)** &nbsp;·&nbsp;
+**[rakibcdp@gmail.com](mailto:rakibcdp@gmail.com)**
 
-<sub><code>// building AI that works in Bangla, English, and Banglish</code></sub>
+<br />
+
+<img src="https://komarev.com/ghpvc/?username=Abu-Bakar-Rakib&label=Profile%20Views&color=764ba2&style=flat" alt="Views" />
+
+<sub>Adaptability · Inquisitive Mind · Knowledge Seeker</sub>
 
 </div>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&height=90&color=0:003322,55:001a12,100:000000&section=footer" alt="Footer" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=soft&height=120&color=0:4facfe,35:f093fb,65:764ba2,100:667eea&section=footer" alt="Footer" />
