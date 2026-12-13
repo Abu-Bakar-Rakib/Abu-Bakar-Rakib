@@ -15,6 +15,7 @@
         href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap"
         rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
             --r: #e60000;
@@ -244,9 +245,6 @@
 
         .box {
             position: relative;
-            border: 3px solid var(--k);
-            box-shadow: 10px 10px 0 var(--r);
-            background: var(--w);
             aspect-ratio: 1/1.02;
             cursor: grab;
             touch-action: none
@@ -261,12 +259,13 @@
 
         .box span {
             position: absolute;
-            left: .8rem;
-            bottom: .6rem;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: .2rem;
+            white-space: nowrap;
             font-family: 'JetBrains Mono';
             font-size: .75rem;
-            background: var(--w);
-            padding: 0 .3rem
+            color: #555
         }
 
         .tk {
@@ -783,6 +782,584 @@
             }
         }
 
+        .mb {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(10, 10, 10, .72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem
+        }
+
+        .mb.open {
+            display: flex
+        }
+
+        .mp {
+            width: 100%;
+            max-width: 860px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--w);
+            border: 3px solid var(--k);
+            box-shadow: 10px 10px 0 var(--r)
+        }
+
+        .mbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            justify-content: space-between;
+            align-items: center;
+            padding: .7rem 1rem;
+            border-bottom: 3px solid var(--k);
+            font-family: 'JetBrains Mono';
+            font-size: .78rem
+        }
+
+        .mbar div {
+            display: flex;
+            gap: .6rem
+        }
+
+        .mbody {
+            overflow-y: auto;
+            padding: 1.2rem;
+            background: var(--g)
+        }
+
+        .cvw {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem
+        }
+
+        .pg {
+            background: #fff;
+            color: #111;
+            padding: 2rem 2.3rem;
+            font: 13px/1.45 Georgia, 'Times New Roman', serif;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .25)
+        }
+
+        .pg h2 {
+            font: 700 1.9rem Georgia, serif;
+            text-transform: none;
+            letter-spacing: 0;
+            text-align: center;
+            margin-bottom: .3rem
+        }
+
+        .pg .ml {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .2rem 1rem;
+            font-size: .78rem;
+            color: #333;
+            margin-bottom: .2rem
+        }
+
+        .pg .sm2 {
+            background: #f6f6f6;
+            border-left: 4px solid #e60000;
+            padding: .6rem .9rem;
+            margin: .7rem 0 .8rem;
+            font-size: .82rem
+        }
+
+        .pg .cs {
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: #e60000;
+            border-bottom: 2px solid #e60000;
+            margin: 1rem 0 .5rem;
+            padding-bottom: .15rem
+        }
+
+        .pg .en {
+            margin-bottom: .55rem;
+            break-inside: avoid
+        }
+
+        .pg .eh {
+            display: flex;
+            justify-content: space-between;
+            gap: .7rem
+        }
+
+        .pg .et {
+            font-weight: 700
+        }
+
+        .pg .ed {
+            font-size: .78rem;
+            color: #555;
+            white-space: nowrap
+        }
+
+        .pg .es {
+            font-style: italic;
+            color: #444;
+            font-size: .8rem
+        }
+
+        .pg ul {
+            margin: .2rem 0 0 1.1rem;
+            font-size: .8rem
+        }
+
+        .pg li {
+            margin-bottom: .12rem
+        }
+
+        .pg .ok {
+            font: 700 .6rem Archivo, sans-serif;
+            background: #e6f7ed;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            padding: .03rem .35rem;
+            margin-left: .3rem
+        }
+
+        .pg .kv {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: .25rem .7rem;
+            font-size: .8rem
+        }
+
+        .pg .kv b {
+            color: #e60000
+        }
+
+        .pg a {
+            color: #111
+        }
+
+        .cvx .pg {
+            box-shadow: none;
+            padding: .28in .42in
+        }
+
+        @media print {
+            body>*:not(#cv) {
+                display: none !important
+            }
+
+            #cv {
+                position: static;
+                display: block;
+                background: none;
+                padding: 0
+            }
+
+            .mp {
+                border: 0;
+                box-shadow: none;
+                max-height: none;
+                max-width: none
+            }
+
+            .mbar {
+                display: none
+            }
+
+            .mbody {
+                padding: 0;
+                background: none;
+                overflow: visible
+            }
+
+            .pg {
+                box-shadow: none;
+                break-after: page
+            }
+        }
+
+        .pet {
+            position: fixed;
+            left: 1.4rem;
+            bottom: 1.4rem;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            pointer-events: none;
+            transition: left .85s ease
+        }
+
+        .pb {
+            position: relative;
+            width: 68px;
+            height: 76px;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            pointer-events: auto;
+            animation: pf 3.2s ease-in-out infinite;
+            transition: transform .2s
+        }
+
+        .pb:hover {
+            transform: scale(1.08)
+        }
+
+        .pb:active {
+            cursor: grabbing
+        }
+
+        .pb.jump {
+            animation: pj .48s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .pb.flip {
+            animation: pr .68s cubic-bezier(.22, 1, .36, 1) !important
+        }
+
+        .pb.dance {
+            animation: pd .42s ease-in-out infinite alternate !important
+        }
+
+        .ps {
+            width: 100%;
+            height: 100%;
+            overflow: visible
+        }
+
+        .po {
+            animation: pp 1.8s ease-in-out infinite
+        }
+
+        .pth {
+            animation: pt .6s ease-in-out infinite alternate;
+            transform-origin: center;
+            transform-box: fill-box
+        }
+
+        .pb .eg {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform .08s
+        }
+
+        .pb.bl .eg {
+            transform: scaleY(.1)
+        }
+
+        .pbub {
+            margin-bottom: .5rem;
+            padding: .45rem .75rem;
+            max-width: 215px;
+            background: #fff;
+            border: 3px solid var(--k);
+            box-shadow: 4px 4px 0 var(--k);
+            font: 500 .72rem/1.35 'JetBrains Mono', monospace;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity .2s, transform .2s;
+            pointer-events: none
+        }
+
+        .pbub.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .pmenu {
+            display: none;
+            flex-wrap: wrap;
+            gap: .35rem;
+            max-width: 250px;
+            margin-bottom: .5rem;
+            padding: .4rem;
+            background: #fff;
+            border: 3px solid var(--k);
+            box-shadow: 4px 4px 0 var(--k);
+            pointer-events: auto
+        }
+
+        .pmenu.open {
+            display: flex
+        }
+
+        .pmenu button {
+            padding: .25rem .55rem;
+            border: 2px solid var(--k);
+            font: 600 .72rem 'JetBrains Mono', monospace
+        }
+
+        .pmenu button:hover,
+        .pmenu button.on {
+            background: var(--y)
+        }
+
+        .psp {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible
+        }
+
+        .pk {
+            position: absolute;
+            left: 50%;
+            top: 62%;
+            width: 7px;
+            height: 7px;
+            border: 1px solid var(--k);
+            animation: pks .65s ease-out forwards
+        }
+
+        .pef {
+            width: 46px;
+            height: 7px;
+            margin: 3px auto 0;
+            border: 2px solid var(--k);
+            background: #fff
+        }
+
+        .pfill {
+            width: 20%;
+            height: 100%;
+            background: var(--r);
+            transition: width .35s
+        }
+
+        .zz {
+            position: absolute;
+            top: -10px;
+            right: -6px;
+            display: none;
+            pointer-events: none;
+            font: 700 .8rem 'JetBrains Mono';
+            color: #555
+        }
+
+        .pb.sl .zz {
+            display: block
+        }
+
+        .zz span {
+            position: absolute;
+            opacity: 0;
+            animation: pz 2.4s ease-out infinite
+        }
+
+        .zz span+span {
+            left: 8px;
+            animation-delay: 1.1s
+        }
+
+        @keyframes pf {
+            50% {
+                transform: translateY(-7px)
+            }
+        }
+
+        @keyframes pj {
+            40% {
+                transform: translateY(-20px) scale(1.08)
+            }
+        }
+
+        @keyframes pr {
+            50% {
+                transform: rotate(180deg) translateY(-14px) scale(1.12)
+            }
+
+            100% {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes pd {
+            0% {
+                transform: translateY(0) rotate(-8deg)
+            }
+
+            100% {
+                transform: translateY(-10px) rotate(8deg)
+            }
+        }
+
+        @keyframes pp {
+            50% {
+                opacity: .5
+            }
+        }
+
+        @keyframes pt {
+            0% {
+                opacity: .25;
+                transform: scaleX(.85)
+            }
+
+            100% {
+                opacity: .6;
+                transform: scaleX(1.1)
+            }
+        }
+
+        @keyframes pks {
+            to {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(.2)
+            }
+        }
+
+        @keyframes pz {
+            0% {
+                opacity: 0;
+                transform: translate(0, 4px)
+            }
+
+            25% {
+                opacity: .9
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(10px, -22px)
+            }
+        }
+
+        .ps {
+            transition: transform .35s
+        }
+
+        .pb.rl .ps {
+            transform: rotate(-6deg)
+        }
+
+        .pb.rr .ps {
+            transform: rotate(6deg)
+        }
+
+        .pb.perk {
+            filter: drop-shadow(0 6px 10px var(--r))
+        }
+
+        .pb.sb .pth {
+            animation: none;
+            opacity: .95;
+            transform: scale(1.45, 1.55)
+        }
+
+        .pb.settle {
+            animation: pset .38s cubic-bezier(.22, 1, .36, 1) !important
+        }
+
+        .pb.peek .ps {
+            animation: ppk 1.4s ease-in-out
+        }
+
+        .pal {
+            transform-origin: 23px 56px
+        }
+
+        .par {
+            transform-origin: 57px 56px
+        }
+
+        .pet:hover .par {
+            animation: pw .6s ease-in-out infinite alternate
+        }
+
+        .pb.dance .pal {
+            animation: pwl .35s ease-in-out infinite alternate
+        }
+
+        .pb.dance .par {
+            animation: pw .35s ease-in-out infinite alternate-reverse
+        }
+
+        .rf {
+            fill: var(--r)
+        }
+
+        .rs {
+            stroke: var(--r)
+        }
+
+        #mx,
+        #wp {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: none
+        }
+
+        #mx {
+            z-index: 55
+        }
+
+        #wp {
+            z-index: 54
+        }
+
+        #mx.on,
+        #wp.on {
+            display: block
+        }
+
+        @keyframes pset {
+            0% {
+                transform: scale(1.06, .92)
+            }
+
+            45% {
+                transform: scale(.96, 1.05) translateY(-6px)
+            }
+
+            100% {
+                transform: none
+            }
+        }
+
+        @keyframes ppk {
+            30% {
+                transform: rotate(-9deg) translateX(-3px)
+            }
+
+            70% {
+                transform: rotate(9deg) translateX(3px)
+            }
+        }
+
+        @keyframes pw {
+            to {
+                transform: rotate(-28deg)
+            }
+        }
+
+        @keyframes pwl {
+            to {
+                transform: rotate(30deg)
+            }
+        }
+
+        @media(max-width:600px) {
+            .pb {
+                width: 54px;
+                height: 60px
+            }
+
+            .pet {
+                left: .7rem;
+                bottom: .8rem
+            }
+
+            .pbub {
+                max-width: 170px
+            }
+        }
+
         @media(prefers-reduced-motion:reduce) {
             * {
                 animation: none !important;
@@ -801,7 +1378,8 @@
         <div class="w"><a class="logo" href="#top"><i>ABR</i>Abu Bakar Rakib</a>
             <div class="l up"><a href="#built">About</a><a href="#papers">Papers</a><a href="#projects">Projects</a><a
                     href="#terminal">Terminal</a><a href="#skills">Skills</a><a href="#education">Education</a></div>
-            <a class="btn sm" href="#contact">Hire me</a>
+            <div style="display:flex;gap:.7rem"><button class="btn sm w2" type="button" data-cv>Resume</button><a
+                    class="btn sm" href="#contact">Hire me</a></div>
         </div>
     </nav>
 
@@ -811,11 +1389,15 @@
                 <span class="badge">🔥 Open to AI/ML roles · Dhaka, BD</span>
                 <h1>Abu Bakar <mark>Rakib</mark></h1>
                 <div class="role"><span id="role"></span><i>|</i></div>
-                <p class="d">Stop shipping black boxes. I build deep learning models for medicine and Bengali language
-                    that show their reasoning, from the maths to a working system.</p>
-                <div class="row"><a class="btn" href="#papers">Read the papers</a><button class="btn w2" type="button"
-                        data-mail>Copy email</button><a class="btn k" href="https://github.com/Abu-Bakar-Rakib"
-                        target="_blank" rel="noopener">GitHub</a></div>
+                <p class="d">AI/ML Engineer &amp; Researcher specializing in Machine Learning, Deep Learning,
+                    Transformers, NLP, Computer Vision, and LLMs. Building interpretable diagnostic models, multimodal
+                    fusion architectures, multilingual RAG and NLP systems.</p>
+                <div class="row"><a class="btn k" href="https://github.com/Abu-Bakar-Rakib" target="_blank"
+                        rel="noopener">GitHub</a><a class="btn w2"
+                        href="https://linkedin.com/in/abu-bakar-rakib-9182b9290" target="_blank"
+                        rel="noopener">LinkedIn</a><a class="btn w2"
+                        href="https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en" target="_blank"
+                        rel="noopener">Google Scholar</a></div>
                 <div class="stats">
                     <div><b id="sp">15</b>IEEE / ACM papers</div>
                     <div><b id="sj">25</b>featured projects</div>
@@ -985,13 +1567,109 @@
             <p class="cp">© 2026 Abu Bakar Rakib. Dhaka, Bangladesh.</p>
         </div>
     </section>
+    <div id="cv" class="mb">
+        <div class="mp" role="dialog" aria-modal="true" aria-label="Resume preview">
+            <div class="mbar"><span>Abu_Bakar_Rakib_Resume.pdf</span>
+                <div><button class="btn sm" type="button" id="dl">Download PDF</button><button class="btn sm w2"
+                        type="button" id="cx">Close</button></div>
+            </div>
+            <div class="mbody" id="cvb"></div>
+        </div>
+    </div>
+
+    <div id="pet" class="pet" aria-label="BIT-01, interactive AI companion">
+        <div id="pmenu" class="pmenu" role="menu"><button type="button" data-a="theme">🎨 Theme</button><button
+                type="button" data-a="chase">🎯 Chase</button><button type="button" data-a="sound" id="psb">🔇
+                Sound</button><button type="button" data-a="style" id="pstb">🎭 Style</button><button type="button"
+                data-a="dance">💃 Dance</button></div>
+        <div id="pbub" class="pbub" role="status" aria-live="polite"></div>
+        <div id="pb" class="pb" title="Drag me, click, double-click, or right-click">
+            <svg class="ps" viewBox="0 0 80 88" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="40" y1="14" x2="40" y2="5" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round" />
+                <circle class="po rf" cx="40" cy="4.5" r="3.8" stroke="#0a0a0a" stroke-width="1.5" />
+                <rect class="rf" x="10" y="26" width="6" height="14" rx="3" stroke="#0a0a0a" stroke-width="2" />
+                <rect class="rf" x="64" y="26" width="6" height="14" rx="3" stroke="#0a0a0a" stroke-width="2" />
+                <rect x="15" y="14" width="50" height="36" rx="10" fill="#fff" stroke="#0a0a0a" stroke-width="3" />
+                <rect x="21" y="21" width="38" height="22" rx="6" fill="#0a0a0a" />
+                <g id="pe" class="eg">
+                    <circle id="pl" cx="32" cy="32" r="4" fill="#ffe600" />
+                    <circle id="pr2" cx="48" cy="32" r="4" fill="#ffe600" />
+                    <circle cx="33.2" cy="30.6" r="1.3" fill="#fff" />
+                    <circle cx="49.2" cy="30.6" r="1.3" fill="#fff" />
+                </g>
+                <g id="ph" style="display:none">
+                    <path d="M28 33 Q32 27 36 33" fill="none" stroke="#ffe600" stroke-width="2.6"
+                        stroke-linecap="round" />
+                    <path d="M44 33 Q48 27 52 33" fill="none" stroke="#ffe600" stroke-width="2.6"
+                        stroke-linecap="round" />
+                </g>
+                <g id="pz" style="display:none">
+                    <line x1="28" y1="32" x2="36" y2="32" stroke="#888" stroke-width="2.4" stroke-linecap="round" />
+                    <line x1="44" y1="32" x2="52" y2="32" stroke="#888" stroke-width="2.4" stroke-linecap="round" />
+                </g>
+                <g id="pst" style="display:none">
+                    <polygon
+                        points="32,26.5 33.5,30 37.2,30.3 34.4,32.7 35.2,36.4 32,34.4 28.8,36.4 29.6,32.7 26.8,30.3 30.5,30"
+                        fill="#ffe600" />
+                    <polygon
+                        points="48,26.5 49.5,30 53.2,30.3 50.4,32.7 51.2,36.4 48,34.4 44.8,36.4 45.6,32.7 42.8,30.3 46.5,30"
+                        fill="#ffe600" />
+                </g>
+                <g id="pv" style="display:none">
+                    <rect class="rf" x="24" y="29" width="32" height="6" rx="3" />
+                    <line x1="27" y1="32" x2="38" y2="32" stroke="#fff" stroke-width="1.4" />
+                </g>
+                <g id="pm" style="display:none">
+                    <circle cx="32" cy="32" r="4" fill="#ffe600" />
+                    <circle class="rs" cx="48" cy="32" r="5.5" fill="none" stroke-width="2" />
+                    <circle cx="48" cy="32" r="2.6" fill="#ffe600" />
+                    <line class="rs" x1="53.5" y1="34" x2="56" y2="41" stroke-width="1.4" stroke-linecap="round" />
+                </g>
+                <g id="pht" style="display:none">
+                    <path
+                        d="M32 36 C27 32 27 27.5 30.2 27.5 C31.5 27.5 32 28.8 32 28.8 C32 28.8 32.5 27.5 33.8 27.5 C37 27.5 37 32 32 36 Z"
+                        fill="#f472b6" />
+                    <path
+                        d="M48 36 C43 32 43 27.5 46.2 27.5 C47.5 27.5 48 28.8 48 28.8 C48 28.8 48.5 27.5 49.8 27.5 C53 27.5 53 32 48 36 Z"
+                        fill="#f472b6" />
+                </g>
+                <g id="pth" style="display:none">
+                    <circle cx="31" cy="32" r="2.2" fill="#ffe600" />
+                    <circle cx="40" cy="32" r="2.2" fill="#fff" />
+                    <circle cx="49" cy="32" r="2.2" fill="#ffe600" />
+                </g>
+                <g id="psh" style="display:none">
+                    <rect x="24" y="27" width="14" height="9" rx="2.5" fill="#000" stroke="#ffe600"
+                        stroke-width="1.6" />
+                    <rect x="42" y="27" width="14" height="9" rx="2.5" fill="#000" stroke="#ffe600"
+                        stroke-width="1.6" />
+                    <line x1="38" y1="30" x2="42" y2="30" stroke="#ffe600" stroke-width="1.8" />
+                    <line x1="26" y1="30" x2="31" y2="30" stroke="#fff" stroke-width="1.2" opacity=".8" />
+                    <line x1="44" y1="30" x2="49" y2="30" stroke="#fff" stroke-width="1.2" opacity=".8" />
+                </g>
+                <rect class="rf" x="24" y="52" width="32" height="20" rx="7" stroke="#0a0a0a" stroke-width="3" />
+                <circle cx="40" cy="62" r="4.5" fill="#ffe600" stroke="#0a0a0a" stroke-width="1.5" />
+                <path class="pal" d="M23 56 Q13 60 15 68" fill="none" stroke="#0a0a0a" stroke-width="3.5"
+                    stroke-linecap="round" />
+                <path class="par" d="M57 56 Q67 60 65 68" fill="none" stroke="#0a0a0a" stroke-width="3.5"
+                    stroke-linecap="round" />
+                <ellipse class="pth rf" cx="40" cy="79" rx="9" ry="4" opacity=".5" />
+            </svg>
+            <div id="psp" class="psp"></div>
+            <div class="zz" aria-hidden="true"><span>z</span><span>Z</span></div>
+            <div class="pef" title="Training energy">
+                <div id="pef" class="pfill"></div>
+            </div>
+        </div>
+    </div>
+    <canvas id="mx" aria-hidden="true"></canvas><canvas id="wp" aria-hidden="true"></canvas>
     <div id="toast" role="status" aria-live="polite"></div>
 
     <script>
         const $ = s => document.querySelector(s), GH = "https://github.com/Abu-Bakar-Rakib/";
         const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
         function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200) }
-        document.querySelectorAll("[data-mail]").forEach(b => b.onclick = () => { const m = "rakibcdp@gmail.com"; (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(() => toast("Copied " + m), () => toast(m)) });
+        document.querySelectorAll("[data-mail]").forEach(b => b.onclick = () => { const m = "rakibcdp@gmail.com"; (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(() => { toast("Copied " + m); window.petHeart && petHeart("Email copied! Let's connect ♥") }, () => toast(m)) });
 
         const PUBS = [
             ["Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models", "QPAIN 2026", 2026, "IEEE", "NLP"],
@@ -1090,14 +1768,20 @@
         (() => {
             const out = $("#out"), inp = $("#ci"), hist = []; let hi = 0;
             const C = {
-                help: () => "Commands: whoami, education, papers, projects, skills, activities, contact, goto <section>, clear",
+                help: () => "Commands: whoami, education, papers, projects, skills, activities, contact, cv, download, bit, dance, warp, matrix, goto <section>, clear",
                 whoami: () => "Abu Bakar Rakib — AI/ML engineer & researcher, Dhaka, Bangladesh.\nFocus: explainable medical AI, Bengali NLP, RAG and agentic LLMs.\n" + PUBS.length + " IEEE/ACM papers · " + PROJ.length + " featured projects.",
                 education: () => EDU.map(e => `${e[0]}  ${e[1]}\n          ${e[2]} · ${e[3]}`).join("\n"),
                 papers: () => PUBS.map((p, i) => `[${String(i + 1).padStart(2, "0")}] (${p.p} ${p.y} · ${p.v}) ${p.t}`).join("\n"),
                 projects: () => PROJ.map((p, i) => `${String(i + 1).padStart(2, "0")}. ${p.t} [${p.g}]`).join("\n"),
                 skills: () => FACES.map(f => `[${f[0]}] ${f[1].join(", ")}`).join("\n"),
                 activities: () => ACT.map(a => `${a[0]} — ${a[1]}`).join("\n"),
-                contact: () => "Email:    rakibcdp@gmail.com\nGitHub:   " + GH + "\nScholar:  https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en\nLinkedIn: https://linkedin.com/in/abu-bakar-rakib-9182b9290\nCodeforces: https://codeforces.com/profile/AB_rakib"
+                contact: () => "Email:    rakibcdp@gmail.com\nGitHub:   " + GH + "\nScholar:  https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en\nLinkedIn: https://linkedin.com/in/abu-bakar-rakib-9182b9290\nCodeforces: https://codeforces.com/profile/AB_rakib",
+                cv: () => { openCv(); return "Opening resume preview…" },
+                download: () => { downloadCv(); return "Generating Abu_Bakar_Rakib_Resume.pdf…" },
+                dance: () => { window.petDance && petDance(); return "BIT-01 dance party! 💃" },
+                warp: () => { window.petWarp && petWarp(); return "Engaging warp drive (2.4s)… 🚀" },
+                matrix: () => { window.petMatrix && petMatrix(); return "Initializing neural matrix rain (4.5s)…" },
+                bit: () => "BIT-01 guide:\n• Click: jump, happy eyes, a fun fact, +20% energy (100% = celebration)\n• Double-click: 360° tensor flip + sparks\n• Triple-click: matrix neural rain (or type 'matrix')\n• Drag and drop: park me anywhere with a soft bounce\n• Right-click / long-press: menu (Theme, Chase, Sound, Style, Dance)\n• Double-click the 3D net: warp drive (or type 'warp')\n• Esc: stop chase\n• Extras: cursor-tracking eyes, blinking, scroll thrusters, 15s idle sleep, card tour guide, peeking"
             };
             const ALIAS = { edu: "education" }, SEC = { about: "built", papers: "papers", projects: "projects", skills: "skills", education: "education", contact: "contact", terminal: "terminal" };
             function add(cls, txt) { const d = document.createElement("div"); d.className = cls; d.textContent = txt; out.appendChild(d); out.scrollTop = out.scrollHeight }
@@ -1109,7 +1793,7 @@
             }
             $("#cf").onsubmit = e => { e.preventDefault(); const v = inp.value; if (!v.trim()) return; hist.push(v); hi = hist.length; inp.value = ""; run(v) };
             inp.onkeydown = e => { if (e.key === "ArrowUp" && hi > 0) { e.preventDefault(); inp.value = hist[--hi] } else if (e.key === "ArrowDown") { e.preventDefault(); inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, "") } else if (e.key === "Tab") { e.preventDefault(); const m = Object.keys(C).find(x => x.startsWith(inp.value.trim().toLowerCase())); if (m && inp.value.trim()) inp.value = m } };
-            $("#hn").innerHTML = ["help", "whoami", "education", "papers", "projects", "skills", "contact", "clear"].map(c => `<button type="button">${c}</button>`).join("");
+            $("#hn").innerHTML = ["help", "whoami", "education", "papers", "projects", "skills", "contact", "cv", "bit", "clear"].map(c => `<button type="button">${c}</button>`).join("");
             $("#hn").onclick = e => { const b = e.target.closest("button"); if (b) run(b.textContent) };
             add("", "Abu Bakar Rakib — interactive CLI. Type 'help' or tap a command below.")
         })();
@@ -1119,8 +1803,8 @@
             if (typeof THREE === "undefined") return;
             const box = $("#box"), cv = $("#nn"), R = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
             R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-            const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 500); cam.position.set(0, 6, 118);
-            const G = new THREE.Group(); S.add(G);
+            const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 500); cam.position.set(0, 6, 150);
+            const G = new THREE.Group(); G.position.y = 12; S.add(G);
             const SZ = [4, 6, 7, 6, 3], L = [], blk = new THREE.MeshBasicMaterial({ color: 0x0a0a0a }), red = new THREE.MeshBasicMaterial({ color: 0xe60000 }), sg = new THREE.SphereGeometry(2.3, 20, 20);
             SZ.forEach((n, l) => { const x = (l - 2) * 25, rad = 6 + n * 1.5, P = []; for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2 + l * .4, p = new THREE.Vector3(x, Math.cos(a) * rad, Math.sin(a) * rad), m = new THREE.Mesh(sg, l === SZ.length - 1 ? red : blk); m.position.copy(p); G.add(m); P.push({ p, m }) } L.push(P) });
             const E = [], v = []; for (let l = 0; l < L.length - 1; l++)L[l].forEach(a => L[l + 1].forEach(b => { E.push([a.p, b.p]); v.push(a.p.x, a.p.y, a.p.z, b.p.x, b.p.y, b.p.z) }));
@@ -1129,9 +1813,10 @@
             const pg = new THREE.SphereGeometry(1.1, 10, 10), py = new THREE.MeshBasicMaterial({ color: 0xe60000 }), PU = [];
             for (let i = 0; i < 34; i++) { const m = new THREE.Mesh(pg, py); G.add(m); PU.push({ m, e: E[(i * 5) % E.length], t: i / 34, s: .3 + (i % 5) * .05 }) }
             let dr = false, lx = 0, vy = 0, vx = 0, sur = 0, dn = null;
+            window.nnTheme = c => { red.color.set(c); py.color.set(c) };
             box.addEventListener("pointerdown", e => { dr = true; lx = e.clientX; ly = e.clientY; dn = [e.clientX, e.clientY] }); var ly = 0;
             addEventListener("pointermove", e => { if (!dr) return; vy = (e.clientX - lx) * .005; vx = (e.clientY - ly) * .004; lx = e.clientX; ly = e.clientY; G.rotation.y += vy; G.rotation.x += vx });
-            addEventListener("pointerup", e => { if (dr && dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 6) sur = 1; dr = false });
+            addEventListener("pointerup", e => { if (dr && dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 6) { sur = 1; window.petNeural && petNeural() } dr = false });
             function size() { const w = box.clientWidth, h = box.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
             addEventListener("resize", size); size();
             const still = matchMedia("(prefers-reduced-motion:reduce)").matches, clk = new THREE.Clock(); let on = true;
@@ -1144,6 +1829,178 @@
                 PU.forEach(p => { p.t = (p.t + .004 * p.s * (1 + sur * 5)) % 1; p.m.position.lerpVectors(p.e[0], p.e[1], p.t); p.m.scale.setScalar(.6 + Math.sin(p.t * Math.PI) * 1.1 + sur) });
                 R.render(S, cam)
             })();
+        })();
+
+        /* ── RESUME: preview + PDF ── */
+        function buildCv() {
+            const PRJ = [["LlamaLink: ChatGPT-Style AI Chat App", "Dec 2025", "https://github.com/Abu-Bakar-Rakib/LlamaLink-", ["Multi-turn conversational AI powered by LLaMA 3.1 on Groq's inference engine.", "Built with Streamlit and LangChain, with a dark UI and real-time streaming responses."]],
+            ["FocusTrack AI", "Nov 2026", "https://github.com/Abu-Bakar-Rakib/FocusTrack-AI", ["Privacy-preserving desktop computer vision assistant for habit monitoring and distraction analytics.", "Monitors posture, tracks sedentary patterns, detects digital distractions and logs healthy work habits."]],
+            ["Banglish RAG Assistant", "Oct 2026", "https://github.com/Abu-Bakar-Rakib/Banglish-RAG-Assistant", ["Multilingual RAG chatbot answering questions from uploaded documents in Bangla, English and Banglish.", "Ollama, Gemma 3, EmbeddingGemma and ChromaDB, with document-only, knowledge-only and auto modes."]],
+            ["Taka-Vision", "Oct 2026", "https://github.com/Abu-Bakar-Rakib/Taka-Scanner-Streamlit", ["Bangladeshi currency detection with MobileNetV3-Large and OpenCV.", "Lightweight real-time network for low-latency inference on CPU and GPU edge devices."]],
+            ["Lite-Search Engine", "Oct 2026", "https://github.com/Abu-Bakar-Rakib/Search-Engine-NLP", ["Python hybrid e-commerce search that understands product intent, including Banglish and Bangla terms.", "Runs on commodity hardware without expensive GPUs or large LLMs."]],
+            ["CraveExpress", "Apr 2026", "https://github.com/Abu-Bakar-Rakib/CraveExpress", ["Full-stack food delivery platform covering the whole ordering experience.", "Django and Django REST Framework: restaurant browsing, order management and delivery tracking."]]];
+            const PB = [["Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict: A Comparative Study of ML and Transformer-Based Approaches", "IEEE Xplore • ICECTE RUET 2026"], ["Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models", "IEEE Xplore • QPAIN 2026"], ["Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc Interpretability", "IEEE Xplore • QPAIN 2026"], ["XSG-Ensemble: A Weighted Voting Ensemble Machine Learning Model for Enhanced Chronic Kidney Disease Prediction", "IEEE Xplore • AI-Scities 2025"], ["OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction", "ACM • ICCA 2026"], ["An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability", "IEEE Xplore • SPICSCON 2026"], ["From Perception to Reconstruction: Type-Aware Semantic Color Priors for Color Vision Deficiency", "IEEE Xplore • RAAICON 2026"], ["An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset", "IEEE Xplore • STI 2026"]];
+            const SKL = [["Programming", "Python, C++, C, C#, PHP, SQL"], ["ML / DL Frameworks", "TensorFlow, Keras, PyTorch, Scikit-learn, Hugging Face Transformers"], ["NLP & LLM Tools", "LangChain, Ollama, BERT, RAG, Fine-Tuning, Embeddings, Groq API"], ["Data & Vision", "NumPy, Pandas, Matplotlib, Seaborn, OpenCV, MediaPipe"], ["Web & Deployment", "Streamlit, Gradio, Django, React, Node.js, Vite, FastAPI, Flask"], ["Tools & Platforms", "Git, GitHub, Kaggle, Google Colab, VS Code, MySQL, Overleaf, Docker"], ["Soft Skills", "Problem-solving, Adaptability, Team Collaboration, Communication, Ethical AI Awareness"]];
+            const CERT = ["Basics of Python — Uniathena", "ML Internship Certificate — TechnoHacks EduTech", "Basics of Machine Learning Algorithms — Uniathena", "Data Visualization Using MS Excel — Uniathena", "Data Science and ML for Beginners — Skill Jobs", "Agile Project Management — HP Foundation (HP LIFE)"];
+            const pub = p => `<div class="en"><div class="et">${esc(p[0])}<span class="ok">ACCEPTED</span></div><div class="es">${p[1]}</div></div>`;
+            return `<div class="cvw">
+ <div class="pg" id="cvP1"><h2>Abu Bakar Rakib</h2>
+  <div class="ml"><span>rakibcdp@gmail.com</span><span>+88 01400334960</span><span>Dhaka, Bangladesh</span></div>
+  <div class="ml"><span>linkedin.com/in/abu-bakar-rakib-9182b9290</span><span>github.com/Abu-Bakar-Rakib</span><span>abu-bakar-rakib.github.io</span></div>
+  <div class="sm2">BSc in CSE student at IUBAT with hands-on experience in machine learning, NLP and deep learning. Built and deployed AI applications using LLaMA, LangChain, TensorFlow and Streamlit. Author of ${PUBS.length} IEEE and ACM papers spanning NLP, computer vision and biomedical AI. Seeking AI/ML or research roles.</div>
+  <div class="cs">Work Experience</div>
+  <div class="en"><div class="eh"><span class="et">Machine Learning Engineer Intern (Remote)</span><span class="ed">Apr 2025 – May 2025</span></div><div class="es">TechnoHacks EduTech Official, India</div>
+   <ul><li>Applied supervised learning algorithms and preprocessing on real-world datasets to build and deploy predictive ML models.</li><li>Collaborated with a remote engineering team on end-to-end ML pipelines and model efficiency.</li></ul></div>
+  <div class="cs">Projects</div>
+  ${PRJ.map(p => `<div class="en"><div class="eh"><span class="et">${p[0]} <a href="${p[2]}" style="font-weight:400;font-style:italic;font-size:.78rem">[GitHub]</a></span><span class="ed">${p[1]}</span></div><ul>${p[3].map(b => `<li>${b}</li>`).join("")}</ul></div>`).join("")}
+ </div>
+ <div class="pg" id="cvP2">
+  <div class="cs" style="margin-top:0">Research Publications</div>
+  ${PB.map(pub).join("")}
+  <div class="cs">Education</div>
+  <div class="en"><div class="eh"><span class="et">BSc in Computer Science and Engineering</span><span class="ed">2023 – Present</span></div><div class="eh"><span class="es">IUBAT, Dhaka, Bangladesh</span><b style="font-size:.8rem">CGPA: 3.73 / 4.00</b></div></div>
+  <div class="en"><div class="eh"><span class="et">Higher Secondary Certificate (HSC), Science</span><span class="ed">2021</span></div><div class="eh"><span class="es">AL Amin Academy, Chandpur, Bangladesh</span><b style="font-size:.8rem">GPA: 5.00 / 5.00</b></div></div>
+  <div class="cs">Skills</div><div class="kv">${SKL.map(k => `<b>${k[0]}</b><span>${k[1]}</span>`).join("")}</div>
+  <div class="cs">Certifications</div><ul>${CERT.map(c => `<li>${c}</li>`).join("")}</ul>
+  <div class="cs">Leadership &amp; Activities</div>
+  <ul>${ACT.map(a => `<li><b>${a[0]}</b> — ${a[1]}</li>`).join("")}</ul>
+ </div></div>`}
+        function openCv() { $("#cvb").innerHTML = buildCv(); $("#cv").classList.add("open"); window.petHeart && petHeart("Opening Abu Bakar's resume 📄") }
+        function closeCv() { $("#cv").classList.remove("open") }
+        async function downloadCv() {
+            const btn = $("#dl"); if (!$("#cv").classList.contains("open")) openCv();
+            if (typeof html2pdf === "undefined") { toast("PDF library offline: opening print dialog, choose Save as PDF"); setTimeout(() => window.print(), 400); return }
+            btn.disabled = true; btn.textContent = "Generating…";
+            const host = document.createElement("div"); host.className = "cvx"; host.style.cssText = "position:fixed;left:-10000px;top:0;width:790px;background:#fff"; host.innerHTML = buildCv(); document.body.appendChild(host);
+            try { await html2pdf().set({ margin: [.2, .2, .2, .2], filename: "Abu_Bakar_Rakib_Resume.pdf", image: { type: "jpeg", quality: .98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: "#fff" }, jsPDF: { unit: "in", format: "letter", orientation: "portrait" }, pagebreak: { mode: ["css"], before: "#cvP2" } }).from(host.querySelector(".cvw")).save(); toast("Downloaded Abu_Bakar_Rakib_Resume.pdf") }
+            catch (e) { toast("Could not generate the PDF. Try the print option.") }
+            finally { host.remove(); btn.disabled = false; btn.textContent = "Download PDF" }
+        }
+        document.querySelectorAll("[data-cv]").forEach(b => b.onclick = openCv);
+        $("#dl").onclick = downloadCv; $("#cx").onclick = closeCv;
+        $("#cv").addEventListener("click", e => { if (e.target.id === "cv") closeCv() });
+        addEventListener("keydown", e => { if (e.key === "Escape") closeCv() });
+
+        /* ── BIT-01 PET ── */
+        (() => {
+            const pet = $("#pet"), b = $("#pb"), bub = $("#pbub"), menu = $("#pmenu"), spk = $("#psp"), ef = $("#pef"), eL = $("#pl"), eR = $("#pr2");
+            if (!pet || !b) return;
+            const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+            const E = { normal: $("#pe"), happy: $("#ph"), sleep: $("#pz"), star: $("#pst"), heart: $("#pht"), think: $("#pth"), shades: $("#psh"), visor: $("#pv"), monocle: $("#pm") };
+            const ls = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
+            const ST = ["classic", "visor", "monocle"], LB = { classic: "Classic", visor: "Visor", monocle: "Researcher" };
+            const TH = [["Red", "#e60000"], ["Blue", "#2b35ff"], ["Green", "#00875a"]];
+            let si = Math.max(0, ST.indexOf(ls.get("bit01_style") || "classic")), ti = Math.max(0, TH.findIndex(t => t[0] === ls.get("abr-accent")));
+            let mt, bt, it, en = 20, sleeping = false, moved = false, dragging = false, userMoved = false, chase = false, snd = false, ac, rx = 22, dir = 1, raf, tx = 120, ty = 300;
+            const accent = () => getComputedStyle(document.documentElement).getPropertyValue("--r").trim() || "#e60000";
+            function applyTheme() { const c = TH[ti][1]; document.documentElement.style.setProperty("--r", c); ls.set("abr-accent", TH[ti][0]); window.nnTheme && nnTheme(c) }
+            applyTheme();
+            function mood(m, ms) { const k = m === "normal" ? (ST[si] === "classic" ? "normal" : ST[si]) : m; for (const x in E) if (E[x]) E[x].style.display = x === k ? "inline" : "none"; clearTimeout(mt); if (ms) mt = setTimeout(() => { if (!sleeping) mood("normal") }, ms) }
+            function say(msg, ms, think) { clearTimeout(bt); const show = () => { bub.textContent = msg; bub.classList.add("show") }; if (think) { mood("think", 340); setTimeout(show, 320) } else show(); bt = setTimeout(() => bub.classList.remove("show"), (ms || 3200) + (think ? 320 : 0)) }
+            window.petSay = say;
+            window.petHeart = msg => { wake(); mood("heart", 1700); say(msg, 2600) };
+            function burst(n) { for (let i = 0; i < n; i++) { const s = document.createElement("span"), a = i / n * 6.28 + Math.random() * .4, d = 28 + Math.random() * 26; s.className = "pk"; s.style.setProperty("--sx", Math.cos(a) * d + "px"); s.style.setProperty("--sy", Math.sin(a) * d + "px"); s.style.background = i % 2 ? "#0a0a0a" : "var(--r)"; spk.appendChild(s); setTimeout(() => s.remove(), 680) } }
+            function chirp(f1, f2, type) { if (!snd) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = type || "square"; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + .12); g.gain.setValueAtTime(.04, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .17) } catch (e) { } }
+            function wake() { if (sleeping) { sleeping = false; b.classList.remove("sl"); mood("normal") } clearTimeout(it); it = setTimeout(() => { sleeping = true; b.classList.remove("rl", "rr", "perk"); b.classList.add("sl"); mood("sleep") }, 15000) }
+            function anim(c, ms) { b.classList.remove(c); void b.offsetWidth; b.classList.add(c); setTimeout(() => b.classList.remove(c), ms) }
+            const tilt = d => { b.classList.toggle("rr", d > 0); b.classList.toggle("rl", d < 0) };
+            const Q = [PUBS.length + " IEEE & ACM papers accepted!", "Drag the 3D neural net in the hero.", "Loss converging… epoch 42 ✨", "Type 'whoami' in the terminal.", PROJ.length + " projects live on GitHub.", "Right-click me for quick actions!"]; let qi = 0;
+            function poke() {
+                wake(); menu.classList.remove("open"); if (chase) { toggleChase(); return } anim("jump", 500); chirp(en >= 80 ? 660 : 440, en >= 80 ? 1040 : 620); en += 20;
+                if (en >= 100) { en = 100; ef.style.width = "100%"; burst(14); mood("star", 1600); say("Model 100% trained! 🚀", 3200); setTimeout(() => { en = 20; ef.style.width = "20%" }, 1200) }
+                else { ef.style.width = en + "%"; mood("happy", 950); say(Q[qi++ % Q.length], 3200, true) }
+            }
+            /* drag and drop */
+            let sx, sy, ol, ot, lp;
+            b.addEventListener("pointerdown", e => {
+                if (e.button !== 0 && e.pointerType === "mouse") return; e.preventDefault(); wake(); tilt(0); dragging = true; moved = false; const r = pet.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ol = r.left; ot = r.top; pet.style.transition = "none";
+                if (e.pointerType !== "mouse") { clearTimeout(lp); lp = setTimeout(() => { if (!moved) { dragging = false; menu.classList.toggle("open") } }, 520) }
+            });
+            addEventListener("pointermove", e => {
+                tx = e.clientX; ty = e.clientY; wake();
+                if (dragging) {
+                    const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.hypot(dx, dy) > 5) { moved = true; clearTimeout(lp) }
+                    if (moved) { userMoved = true; pet.style.left = Math.max(0, Math.min(innerWidth - pet.offsetWidth, ol + dx)) + "px"; pet.style.top = Math.max(0, Math.min(innerHeight - pet.offsetHeight, ot + dy)) + "px"; pet.style.bottom = "auto" }
+                }
+                if (sleeping || !eL) return;
+                const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 260)), dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 260));
+                b.classList.toggle("perk", Math.hypot(e.clientX - cx, e.clientY - cy) < 165 && !dragging);
+                eL.setAttribute("cx", (32 + dx * 2.4).toFixed(1)); eL.setAttribute("cy", (32 + dy * 2).toFixed(1)); eR.setAttribute("cx", (48 + dx * 2.4).toFixed(1)); eR.setAttribute("cy", (32 + dy * 2).toFixed(1))
+            }, { passive: true });
+            addEventListener("pointerup", () => { clearTimeout(lp); if (!dragging) return; dragging = false; pet.style.transition = ""; if (moved) anim("settle", 400); else poke() });
+            b.addEventListener("dblclick", e => { e.preventDefault(); wake(); anim("flip", 700); burst(12); mood("star", 1200); chirp(520, 880); say("360° tensor flip! 🌀", 2600) });
+            b.addEventListener("contextmenu", e => { e.preventDefault(); wake(); menu.classList.toggle("open") });
+            document.addEventListener("click", e => { if (menu.classList.contains("open") && !e.target.closest("#pet")) menu.classList.remove("open") });
+            /* triple-click: matrix rain */
+            let cc = 0, cr;
+            b.addEventListener("click", () => { if (moved) return; cc++; clearTimeout(cr); cr = setTimeout(() => cc = 0, 450); if (cc >= 3) { cc = 0; matrix() } });
+            const mx = $("#mx"); let mxT;
+            function matrix() {
+                wake(); if (reduced || !mx) { say("Matrix mode is off with reduced motion 😎", 2600); return }
+                chirp(280, 620, "sawtooth"); mood("shades", 4600); say("Entering Matrix mode… 😎🟩", 3600);
+                mx.width = innerWidth; mx.height = innerHeight; mx.classList.add("on");
+                const c = mx.getContext("2d"), drops = Array(Math.floor(mx.width / 18)).fill(1), ch = "01アイウエオTENSORMLAI∑∇λ", col = accent(), st = Date.now();
+                clearInterval(mxT);
+                mxT = setInterval(() => {
+                    c.fillStyle = "rgba(10,10,10,.14)"; c.fillRect(0, 0, mx.width, mx.height); c.fillStyle = col; c.font = "15px JetBrains Mono, monospace";
+                    for (let i = 0; i < drops.length; i++) { c.fillText(ch[Math.floor(Math.random() * ch.length)], i * 18, drops[i] * 18); if (drops[i] * 18 > mx.height && Math.random() > .975) drops[i] = 0; drops[i]++ }
+                    if (Date.now() - st > 4400) { clearInterval(mxT); mx.classList.remove("on"); c.clearRect(0, 0, mx.width, mx.height) }
+                }, 45)
+            }
+            window.petMatrix = matrix;
+            /* double-click the 3D net: warp drive */
+            const wp = $("#wp"); let wT;
+            function warp() {
+                wake(); if (reduced || !wp) { say("Warp is off with reduced motion 🚀", 2400); return }
+                wp.width = innerWidth; wp.height = innerHeight; wp.classList.add("on");
+                const c = wp.getContext("2d"), cx = wp.width / 2, cy = wp.height / 2, col = accent(), st = Date.now(), stars = Array.from({ length: 130 }, () => ({ a: Math.random() * 6.28, r: 20 + Math.random() * 180, s: 8 + Math.random() * 18 }));
+                mood("star", 1800); say("Engaging warp drive 🚀", 2400); clearInterval(wT);
+                wT = setInterval(() => {
+                    c.clearRect(0, 0, wp.width, wp.height);
+                    stars.forEach((s, i) => { const x1 = cx + Math.cos(s.a) * s.r, y1 = cy + Math.sin(s.a) * s.r; s.r += s.s; const x2 = cx + Math.cos(s.a) * (s.r + s.s * 2.2), y2 = cy + Math.sin(s.a) * (s.r + s.s * 2.2); c.strokeStyle = i % 2 ? col : "#0a0a0a"; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); if (x1 < 0 || x1 > wp.width || y1 < 0 || y1 > wp.height) s.r = 10 + Math.random() * 50 });
+                    if (Date.now() - st > 2400) { clearInterval(wT); wp.classList.remove("on"); c.clearRect(0, 0, wp.width, wp.height) }
+                }, 24)
+            }
+            window.petWarp = warp;
+            $("#box") && $("#box").addEventListener("dblclick", warp);
+            /* menu: theme, chase, sound, style, dance */
+            function toggleChase() {
+                chase = !chase; if (chase) userMoved = true; document.querySelector('[data-a="chase"]').classList.toggle("on", chase);
+                if (chase) { wake(); say("Chase ON! Press Esc or click me to stop 🎯", 3200); loop() } else { cancelAnimationFrame(raf); pet.style.transition = ""; tilt(0); say("Chase paused.", 2000) }
+            }
+            function loop() {
+                if (!chase) return; const r = pet.getBoundingClientRect(), dx = Math.max(8, Math.min(innerWidth - pet.offsetWidth - 8, tx - pet.offsetWidth / 2)) - r.left, dy = Math.max(8, Math.min(innerHeight - pet.offsetHeight - 8, ty - pet.offsetHeight / 2)) - r.top;
+                pet.style.transition = "none"; pet.style.left = r.left + dx * .08 + "px"; pet.style.top = r.top + dy * .08 + "px"; pet.style.bottom = "auto"; tilt(dx > 3 ? 1 : dx < -3 ? -1 : 0); raf = requestAnimationFrame(loop)
+            }
+            let dt, di;
+            function dance() { wake(); b.classList.add("dance"); mood("star", 4000); say("Dance party mode! 💃🎶", 3600); burst(10); clearInterval(di); di = setInterval(() => { burst(6); chirp(520, 880) }, 650); clearTimeout(dt); dt = setTimeout(() => { clearInterval(di); b.classList.remove("dance") }, 4000) }
+            window.petDance = dance;
+            menu.addEventListener("click", e => {
+                const x = e.target.closest("button"); if (!x) return; const a = x.dataset.a; menu.classList.remove("open");
+                if (a === "theme") { ti = (ti + 1) % TH.length; applyTheme(); mood("star", 1400); burst(8); chirp(520, 880); say("Theme: " + TH[ti][0] + ". Looks sleek! ✨", 2400) }
+                else if (a === "chase") toggleChase(); else if (a === "dance") dance();
+                else if (a === "sound") { snd = !snd; x.textContent = snd ? "🔊 Sound" : "🔇 Sound"; x.classList.toggle("on", snd); if (snd) chirp(440, 620); say(snd ? "Synth voice ON 🔊" : "Synth voice muted 🔇", 2000) }
+                else if (a === "style") { si = (si + 1) % 3; ls.set("bit01_style", ST[si]); mood("normal"); say("Style: " + LB[ST[si]] + " 🎭", 2400) }
+            });
+            addEventListener("keydown", e => { if (e.key === "Escape" && chase) toggleChase() });
+            /* roaming, blinking, peeking, scroll thrusters */
+            setInterval(() => { if (dragging || sleeping || userMoved || chase || menu.classList.contains("open")) return; const max = innerWidth <= 740 ? 110 : 220; rx += dir * 14; if (rx >= max) { rx = max; dir = -1 } if (rx <= 14) { rx = 14; dir = 1 } pet.style.left = rx + "px"; tilt(dir) }, 900);
+            (function blink() { setTimeout(() => { if (!sleeping) { b.classList.add("bl"); setTimeout(() => b.classList.remove("bl"), 125) } blink() }, 3000 + Math.random() * 3000) })();
+            setInterval(() => { if (sleeping || dragging || chase || b.classList.contains("dance")) return; b.classList.add("peek"); setTimeout(() => b.classList.remove("peek"), 1450) }, 9500);
+            let ly2 = scrollY, sbt;
+            addEventListener("scroll", () => { wake(); const y = scrollY; if (Math.abs(y - ly2) > 12 && !sleeping) { b.classList.add("sb"); clearTimeout(sbt); sbt = setTimeout(() => b.classList.remove("sb"), 220) } ly2 = y }, { passive: true });
+            /* tour guide, copy reaction, neural-net reaction */
+            const SM = { built: "What I build: explainable AI 🧠", papers: PUBS.length + " papers, filter by topic! 📄", projects: "Click any card to open the repo 🚀", terminal: "Try 'help' or 'whoami' 💻", skills: "Drag the 3D skill cube! 🧊", education: "BSc CSE at IUBAT 🎓", contact: "Copy the email to connect ✉️" }, seen = {};
+            if ("IntersectionObserver" in window) setTimeout(() => { const io = new IntersectionObserver(es => es.forEach(n => { const id = n.target.id; if (n.isIntersecting && !seen[id]) { seen[id] = 1; wake(); say(SM[id], 3000, true) } }), { threshold: .35 }); Object.keys(SM).forEach(id => { const el = document.getElementById(id); if (el) io.observe(el) }) }, 6000);
+            let ht, last = "";
+            document.addEventListener("mouseover", e => { const c = e.target.closest("#pubs .cd,#projs .cd"); if (!c || sleeping || dragging) return; clearTimeout(ht); ht = setTimeout(() => { const h = c.querySelector("h3"); if (!h) return; const t = h.textContent.trim(); if (t === last) return; last = t; wake(); say("Inspecting: " + (t.length > 36 ? t.slice(0, 34) + "…" : t), 2800, true) }, 1100) });
+            document.addEventListener("mouseout", e => { if (e.target.closest("#pubs .cd,#projs .cd")) clearTimeout(ht) });
+            document.addEventListener("copy", () => { wake(); mood("happy", 1400); say("Copied! 📋✨", 2200) });
+            window.petNeural = () => { wake(); mood("star", 1300); burst(8); chirp(520, 880); say("Forward pass complete! ⚡🧠", 2600) };
+            mood("normal"); wake();
+            const back = !!ls.get("bit01_visited"); ls.set("bit01_visited", "1");
+            setTimeout(() => say(back ? "Welcome back! Good to see you 🤖✨" : "Helloo! 👋🤖", 2600), 600);
+            setTimeout(() => say("Hi! I'm BIT-01, Abu Bakar's AI buddy", 3400), 3500);
         })();
     </script>
 </body>
