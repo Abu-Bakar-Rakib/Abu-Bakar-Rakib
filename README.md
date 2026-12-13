@@ -21,7 +21,7 @@
 
 ---
 
-## 👨‍💻 About Me in Code
+## 👨‍💻 About Me in rakib.py
 
 ```python
 class AbuBakarRakib:
@@ -29,8 +29,8 @@ class AbuBakarRakib:
         self.role       = "AI/ML Engineer (in preparation)"
         self.focus      = ["LLM / RAG Systems", "AI Agents", "NLP", "Computer Vision"]
         self.research   = "15 IEEE/ACM publications"
-        self.languages  = ["Bangla", "English", "Banglish"]
-        self.ask_me     = ["ML/DL", "Python", "LLM", "Harness CI/CD", "Agents", "MySQL"]
+        self.languages  = ["Bangla", "English"]
+        self.ask_me     = ["ML/DL", "Python", "LLM", "NLP", "Agents", "MySQL"]
         self.motto      = "Adaptability · Inquisitive Mind · Knowledge Seeker"
 
     def currently_building(self):
