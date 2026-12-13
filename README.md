@@ -16,6 +16,27 @@
 - 📫 How to reach me **rakibcdp@gmail.com**
 
 - ⚡ Interesting Fact: **Adaptability, Inquisitive Mind, Knowledge Seeker.**
+
+<br clear="right" />
+
+---
+
+## 👨‍💻 About Me in Code
+
+```python
+class AbuBakarRakib:
+    def __init__(self):
+        self.role       = "AI/ML Engineer (in preparation)"
+        self.focus      = ["LLM / RAG Systems", "AI Agents", "NLP", "Computer Vision"]
+        self.research   = "15 IEEE/ACM publications"
+        self.languages  = ["Bangla", "English", "Banglish"]
+        self.ask_me     = ["ML/DL", "Python", "LLM", "Harness CI/CD", "Agents", "MySQL"]
+        self.motto      = "Adaptability · Inquisitive Mind · Knowledge Seeker"
+
+    def currently_building(self):
+        return "AI that works in Bangla, English, and Banglish"
+```
+
 ---
 
 ### 🏆 Research Publications
