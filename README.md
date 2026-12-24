@@ -46,13 +46,13 @@ class AbuBakarRakib:
 | [Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models](https://ieeexplore.ieee.org/abstract/document/11545863) | QPAIN | Accepted |
 | [Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc Interpretability](https://ieeexplore.ieee.org/abstract/document/11545946) | QPAIN | Accepted |
 | [XSG-Ensemble: A Weighted Voting Ensemble Machine Learning Model for Enhanced Chronic Kidney Disease Prediction](https://www.e3s-conferences.org/articles/e3sconf/abs/2026/53/e3sconf_ai-scities2026_03003/e3sconf_ai-scities2026_03003.html) | AI-Scities | Accepted |
+| [Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification](https://ieeexplore.ieee.org/document/11834259) | COMPAS | Accepted |
 | OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction | ICCA (ACM) | Accepted |
 | An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability | SPICSCON | Accepted |
 | Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs | BECITHCON | Accepted |
 | From Perception to Reconstruction: Type-Aware Semantic Color Priors for Color Vision Deficiency | RAAICON | Accepted |
 | GAD-Net: An Interpretable Deep Learning Framework for Automated Diabetic Retinopathy Screening in Smart Healthcare | RAAICON | Accepted |
 | ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification | ICONEECT | Accepted|
-| Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification | COMPAS | Accepted |
 | An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset | STI | Accepted |
 | An Explainable Transformer Based Framework for Bangla Public Service Grievance Classification | ICISET | Accepted |
 | SeismoShield: A Solar-Powered Multi-Node IoT Architecture for Real-Time Earthquake Monitoring and Alerting | ICCIT | Accepted |
