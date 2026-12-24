@@ -45,7 +45,7 @@ class AbuBakarRakib:
 |[Sentiment Analysis of YouTube Comments on the Russia–Ukraine Conflict: A Comparative Study of ML and Transformer-Based Approaches](https://ieeexplore.ieee.org/abstract/document/11429242) | ICECTE | Accepted |
 | [Transformer-Based Sentence Reconstruction from Jumbled Words: A Comparative Evaluation Against Sequence Models](https://ieeexplore.ieee.org/abstract/document/11545863) | QPAIN | Accepted |
 | [Aspect-Based Sentiment Analysis of Bangladeshi IT Service Reviews Using Transformer Architectures and Post-Hoc Interpretability](https://ieeexplore.ieee.org/abstract/document/11545946) | QPAIN | Accepted |
-| XSG-Ensemble: A Weighted Voting Ensemble Machine Learning Model for Enhanced Chronic Kidney Disease Prediction | AI-Scities | Accepted |
+| [XSG-Ensemble: A Weighted Voting Ensemble Machine Learning Model for Enhanced Chronic Kidney Disease Prediction]([https://ieeexplore.ieee.org/abstract/document/11545946](https://www.e3s-conferences.org/articles/e3sconf/abs/2026/53/e3sconf_ai-scities2026_03003/e3sconf_ai-scities2026_03003.html)) | AI-Scities | Accepted |
 | OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction | ICCA (ACM) | Accepted |
 | An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability | SPICSCON | Accepted |
 | Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs | BECITHCON | Accepted |
