@@ -136,6 +136,7 @@ class AbuBakarRakib:
   <img src="https://img.shields.io/badge/Unsloth-FFAA00?style=for-the-badge&logo=unsloth&logoColor=white" />
   <img src="https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white" />
   <img src="https://img.shields.io/badge/Overleaf-47A141?style=for-the-badge&logo=overleaf&logoColor=white" />
+  <img src="https://img.shields.io/badge/Zotero-CC2936?style=for-the-badge&logo=zotero&logoColor=white" />
 </p>
 
 ---
